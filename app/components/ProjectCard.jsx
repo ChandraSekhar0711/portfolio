@@ -1,13 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import {
-  Github,
-  ExternalLink,
-  ArrowUpRight,
-  UtensilsCrossed,
-} from "lucide-react";
-import { motion } from "motion/react";
+import { Github, ExternalLink, ArrowUpRight, ImageOff } from "lucide-react";
 
 const ProjectCard = ({ project, onOpen }) => {
   const handleKeyDown = (event) => {
@@ -18,62 +12,68 @@ const ProjectCard = ({ project, onOpen }) => {
   };
 
   return (
-    <motion.div
-      whileHover={{ y: -6 }}
+    <div
       role="button"
       tabIndex={0}
       aria-haspopup="dialog"
       onClick={() => onOpen(project)}
       onKeyDown={handleKeyDown}
-      className="group relative rounded-2xl border border-border bg-card shadow-card overflow-hidden cursor-pointer transition-shadow duration-300 hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="group relative rounded-xl border border-border bg-card overflow-hidden cursor-pointer transition-colors duration-200 hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
     >
-      <div className="relative aspect-video bg-bg-secondary flex items-center justify-center overflow-hidden">
+      <div className="relative aspect-video bg-bg-secondary border-b border-border flex items-center justify-center overflow-hidden">
         {project.images?.[0] ? (
-          <Image src={project.images[0]} alt="" fill className="object-cover" />
-        ) : (
-          <UtensilsCrossed
-            className="w-10 h-10 text-accent/40"
-            aria-hidden="true"
+          <Image
+            src={project.images[0]}
+            alt={project.title}
+            fill
+            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           />
+        ) : (
+          <div className="flex flex-col items-center gap-1.5 text-text-muted">
+            <ImageOff className="w-6 h-6" aria-hidden="true" />
+            <span className="text-xs">No preview</span>
+          </div>
         )}
-        <span className="absolute top-3 right-3 text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-bg/90 backdrop-blur border border-border text-text-secondary">
-          {project.status}
-        </span>
       </div>
 
-      <div className="p-5">
-        <div className="flex items-start justify-between gap-2 mb-1.5">
-          <h3 className="font-semibold text-text">{project.title}</h3>
+      <div className="p-5 flex flex-col gap-3">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            {project.status && (
+              <p className="font-mono text-xs text-accent tabular-nums mb-1">
+                {project.status}
+              </p>
+            )}
+            <h3 className="font-display text-lg font-semibold tracking-tight text-text">
+              {project.title}
+            </h3>
+          </div>
           <ArrowUpRight
-            className="w-4 h-4 text-text-muted shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            className="w-4 h-4 mt-1 text-text-muted shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
             aria-hidden="true"
           />
         </div>
-        <p className="text-sm text-text-secondary line-clamp-2 mb-4">
+
+        <p className="text-sm text-text-secondary line-clamp-2 leading-relaxed">
           {project.tagline}
         </p>
 
-        <div className="flex flex-wrap gap-1.5 mb-4">
-          {project.stack.slice(0, 4).map((tech) => (
-            <span
-              key={tech}
-              className="text-xs px-2.5 py-1 rounded-full bg-bg-secondary border border-border text-text-secondary"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
+        {project.stack?.length > 0 && (
+          <p className="font-mono text-xs text-text-muted leading-relaxed">
+            {project.stack.slice(0, 4).join(" · ")}
+          </p>
+        )}
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-5 pt-2 border-t border-border">
           {project.github && (
             <a
               href={project.github}
               target="_blank"
               rel="noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1.5 text-sm text-text-secondary hover:text-accent transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-accent transition-colors"
             >
-              <Github className="w-4 h-4" aria-hidden="true" />
+              <Github className="w-3.5 h-3.5" aria-hidden="true" />
               Code
             </a>
           )}
@@ -83,15 +83,15 @@ const ProjectCard = ({ project, onOpen }) => {
               target="_blank"
               rel="noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1.5 text-sm text-text-secondary hover:text-accent transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-accent transition-colors"
             >
-              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               Live
             </a>
           )}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

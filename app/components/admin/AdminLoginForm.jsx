@@ -154,9 +154,9 @@ export default function AdminLoginForm() {
 
   if (authLoading) {
     return (
-      <main className="hero-glow min-h-screen flex items-center justify-center px-4 py-12">
+      <main className="architectural-grid min-h-screen flex items-center justify-center px-4 py-12">
         <div className="flex flex-col items-center gap-3 text-text-secondary">
-          <div className="h-8 w-8 rounded-full border-2 border-accent border-t-transparent animate-spin" />
+          <div className="h-7 w-7 rounded-full border-2 border-accent border-t-transparent animate-spin" />
           <p className="text-sm">Checking session…</p>
         </div>
       </main>
@@ -164,8 +164,8 @@ export default function AdminLoginForm() {
   }
 
   return (
-    <main className="hero-glow min-h-screen flex flex-col px-4 py-6 sm:px-6">
-      <header className="mx-auto flex w-full max-w-5xl items-center justify-between">
+    <main className="architectural-grid min-h-screen flex flex-col px-6 py-6 sm:px-8">
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-between">
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-sm font-medium text-text-secondary transition-colors hover:text-accent"
@@ -177,16 +177,16 @@ export default function AdminLoginForm() {
       </header>
 
       <div className="mx-auto flex w-full max-w-md flex-1 items-center justify-center py-10">
-        <Card hover={false} className="w-full p-6 sm:p-8">
-          <div className="mb-6 flex items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+        <Card hover={false} className="w-full p-6 sm:p-8 shadow-[var(--shadow-elevated)]">
+          <div className="mb-6 flex items-center gap-3.5">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-accent-soft text-accent">
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-                Admin Access
+              <p className="font-mono text-xs text-text-muted">
+                Admin access
               </p>
-              <h1 className="text-xl font-bold tracking-tight text-text">
+              <h1 className="font-display text-xl font-semibold tracking-tight text-text">
                 {step === "email"
                   ? "Sign in with Email OTP"
                   : step === "otp"
@@ -252,7 +252,7 @@ export default function AdminLoginForm() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full rounded-xl border border-border bg-bg py-3 pl-10 pr-4 text-sm text-text placeholder:text-text-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
+                    className="w-full rounded-lg border border-border bg-bg py-2.5 pl-10 pr-3.5 text-sm text-text placeholder:text-text-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
                   />
                 </div>
                 <p className="mt-2 text-xs text-text-muted">
@@ -305,7 +305,7 @@ export default function AdminLoginForm() {
                       setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))
                     }
                     placeholder="000000"
-                    className="w-full rounded-xl border border-border bg-bg py-3 pl-10 pr-4 text-center font-mono text-xl font-bold tracking-[0.45em] text-text placeholder:text-text-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
+                    className="w-full rounded-lg border border-border bg-bg py-2.5 pl-10 pr-3.5 text-center font-mono text-xl font-semibold tracking-[0.45em] text-text placeholder:text-text-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 tabular-nums"
                   />
                 </div>
                 <p className="mt-2 text-xs text-text-muted">

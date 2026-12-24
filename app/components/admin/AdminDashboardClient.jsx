@@ -304,9 +304,9 @@ export default function AdminDashboardClient() {
 
   if (loading || !isAuthenticated || !isAdmin) {
     return (
-      <main className="hero-glow min-h-screen flex items-center justify-center px-4 py-12">
+      <main className="architectural-grid min-h-screen flex items-center justify-center px-4 py-12">
         <div className="flex flex-col items-center gap-3 text-text-secondary">
-          <div className="h-8 w-8 rounded-full border-2 border-accent border-t-transparent animate-spin" />
+          <div className="h-7 w-7 rounded-full border-2 border-accent border-t-transparent animate-spin" />
           <p className="text-sm">Verifying admin session…</p>
         </div>
       </main>
@@ -352,18 +352,18 @@ export default function AdminDashboardClient() {
   ];
 
   return (
-    <div className="hero-glow min-h-screen bg-bg text-text">
-      <header className="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+    <div className="min-h-screen bg-bg text-text">
+      <header className="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6 sm:px-8">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
-              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-accent-soft text-accent">
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="truncate text-sm font-bold text-text">
+              <p className="truncate font-display text-sm font-semibold tracking-tight text-text">
                 {data.profile?.shortName || "Portfolio Admin"}
               </p>
-              <p className="text-xs text-text-muted">Admin Dashboard</p>
+              <p className="text-xs text-text-muted">Admin dashboard</p>
             </div>
           </div>
 
@@ -372,8 +372,9 @@ export default function AdminDashboardClient() {
             <Button
               href="/"
               variant="outline"
+              size="sm"
               icon={ExternalLink}
-              className="hidden sm:inline-flex py-2 px-4 text-xs"
+              className="hidden sm:inline-flex"
             >
               View Portfolio
             </Button>
@@ -381,9 +382,10 @@ export default function AdminDashboardClient() {
               onClick={handleSignOut}
               loading={signingOut}
               variant="ghost"
+              size="sm"
               icon={LogOut}
               iconPosition="left"
-              className="py-2 px-3 text-xs text-danger hover:text-danger"
+              className="text-danger hover:text-danger"
             >
               {signingOut ? "Signing out…" : "Sign out"}
             </Button>
@@ -391,17 +393,17 @@ export default function AdminDashboardClient() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <main className="mx-auto max-w-6xl px-6 py-8 sm:px-8">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              Content Management
+            <p className="font-mono text-xs text-text-muted">
+              Content management
             </p>
-            <h1 className="mt-1 text-3xl font-bold tracking-tight text-text">
-              Welcome back, <span className="text-gradient">Admin</span>
+            <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight text-text">
+              Welcome back, Admin
             </h1>
             <p className="mt-1.5 max-w-2xl text-sm text-text-secondary">
-              Changes published here go straight to Firestore through server-verified APIs. Recruiters see published content read-only on{" "}
+              Changes published here sync to Firestore through server-verified APIs and appear read-only on{" "}
               <Link href="/" className="font-medium text-accent hover:underline">
                 /
               </Link>
@@ -413,18 +415,19 @@ export default function AdminDashboardClient() {
             <Button
               onClick={loadAdminPortfolio}
               variant="outline"
+              size="sm"
               icon={RefreshCw}
               iconPosition="left"
               disabled={loadingData}
-              className="py-2 px-4 text-xs"
             >
               Refresh
             </Button>
             <Button
               href="/"
               variant="outline"
+              size="sm"
               icon={ExternalLink}
-              className="inline-flex sm:hidden py-2 px-4 text-xs"
+              className="inline-flex sm:hidden"
             >
               Portfolio
             </Button>
@@ -433,7 +436,7 @@ export default function AdminDashboardClient() {
 
         <nav
           aria-label="Admin sections"
-          className="mb-6 flex gap-2 overflow-x-auto border-b border-border pb-3"
+          className="mb-8 flex gap-1 overflow-x-auto border-b border-border"
         >
           {TABS.map(({ id, label, icon: Icon }) => {
             const active = activeTab === id;
@@ -445,13 +448,14 @@ export default function AdminDashboardClient() {
                   setActiveTab(id);
                   setFeedback(null);
                 }}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-colors ${
+                aria-current={active ? "page" : undefined}
+                className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-3.5 py-2.5 text-sm font-medium transition-colors whitespace-nowrap -mb-px ${
                   active
-                    ? "bg-accent text-accent-ink shadow-glow"
-                    : "border border-border bg-card text-text-secondary hover:border-accent/50 hover:text-text"
+                    ? "border-accent text-accent"
+                    : "border-transparent text-text-secondary hover:text-text hover:border-border-strong"
                 }`}
               >
-                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                <Icon className="h-4 w-4" aria-hidden="true" />
                 <span>{label}</span>
               </button>
             );
@@ -522,11 +526,11 @@ export default function AdminDashboardClient() {
             <Card hover={false} className="p-5 sm:p-6">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/10 text-accent font-bold text-lg">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-accent-soft text-accent font-display font-semibold text-base">
                     {(user?.email || "A").charAt(0).toUpperCase()}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-base font-semibold text-text">
+                    <p className="truncate text-base font-medium text-text">
                       {user?.email}
                     </p>
                     <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-text-secondary">
@@ -534,15 +538,15 @@ export default function AdminDashboardClient() {
                         <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                         Verified Admin Session
                       </span>
-                      <span className="inline-flex items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1.5 tabular-nums">
                         <Clock className="h-3.5 w-3.5 text-text-muted" aria-hidden="true" />
                         Token refreshes around {formatSessionTime(user?.exp)}
                       </span>
                     </div>
                   </div>
                 </div>
-                <div className="text-xs text-text-muted sm:text-right">
-                  <p className="font-medium text-text-secondary">Role: Admin</p>
+                <div className="font-mono text-xs text-text-muted sm:text-right">
+                  <p className="text-text-secondary">Role: Admin</p>
                   <p className="mt-0.5 truncate max-w-[220px]">UID: {user?.uid}</p>
                 </div>
               </div>
@@ -554,18 +558,18 @@ export default function AdminDashboardClient() {
                   key={id}
                   type="button"
                   onClick={() => setActiveTab(id)}
-                  className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-2xl"
+                  className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-xl"
                 >
                   <Card hover={true} className="h-full p-5">
                     <div className="flex items-start justify-between gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-accent-soft text-accent">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
-                      <span className="text-xs font-medium text-text-muted">
+                      <span className="font-mono text-xs text-text-muted tabular-nums">
                         {countLabel}
                       </span>
                     </div>
-                    <h3 className="mt-4 text-base font-semibold text-text">
+                    <h3 className="mt-4 font-display text-base font-semibold tracking-tight text-text">
                       {title}
                     </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-text-secondary">

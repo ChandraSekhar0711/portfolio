@@ -23,7 +23,7 @@ import Card from "../Card";
 import Button from "../Button";
 
 const INPUT_CLASS =
-  "w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25";
+  "w-full rounded-lg border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20";
 const LABEL_CLASS = "mb-1.5 block text-xs font-medium text-text-secondary";
 
 function linesToArray(text) {
@@ -62,10 +62,8 @@ function resolvePreviewUrl(url, previewUrls) {
 function StatusBadge({ published }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
-        published
-          ? "border-success/30 bg-success/10 text-success"
-          : "border-border bg-bg-secondary text-text-muted"
+      className={`inline-flex items-center gap-1 font-mono text-xs ${
+        published ? "text-success" : "text-text-muted"
       }`}
     >
       {published ? (
@@ -257,7 +255,7 @@ export function ProfileEditor({
 
         <div className="flex flex-col gap-4 rounded-xl border border-border bg-bg p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-accent-soft text-accent">
               <FileText className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
@@ -574,7 +572,7 @@ export function ProfileEditor({
                   type="button"
                   onClick={() => removeCert(index)}
                   aria-label="Remove certification"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-border text-text-muted transition-colors hover:border-danger hover:text-danger"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-text-muted transition-colors hover:border-danger hover:text-danger"
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -1068,7 +1066,7 @@ export function CollectionEditor({
                                 className="h-full w-full object-cover"
                               />
                               {idx === 0 && (
-                                <span className="absolute left-2 top-2 rounded-md bg-bg/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent border border-border">
+                                <span className="absolute left-2 top-2 rounded-md bg-bg/95 px-2 py-0.5 text-[11px] font-medium text-text border border-border">
                                   Cover
                                 </span>
                               )}
@@ -1380,11 +1378,11 @@ export function CollectionEditor({
                     />
                   )}
                   <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="font-semibold text-text">{title}</h4>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <h4 className="font-display font-semibold tracking-tight text-text">{title}</h4>
                       <StatusBadge published={item.published !== false} />
                       {item.featured && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium text-accent">
+                        <span className="inline-flex items-center gap-1 font-mono text-xs text-accent">
                           <Star className="h-3 w-3" aria-hidden="true" />
                           Featured
                         </span>

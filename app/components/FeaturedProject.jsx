@@ -7,7 +7,6 @@ import { fadeUp, scaleIn, stagger, viewportOnce } from "@/app/lib/motion";
 import { usePortfolio } from "@/app/context/PortfolioContext";
 import SectionHeading from "./SectionHeading";
 import SectionWrapper from "./SectionWrapper";
-import Card from "./Card";
 import Button from "./Button";
 
 const STATUS_ICON = {
@@ -33,42 +32,57 @@ const FeaturedProject = () => {
   };
 
   return (
-    <SectionWrapper id="featured-project">
-      <SectionHeading eyebrow="Featured Project" title={project.title} subtitle={project.description} />
+    <SectionWrapper id="featured-project" bordered>
+      <SectionHeading
+        index="05"
+        eyebrow="Featured Case Study"
+        title={project.title}
+        subtitle={project.description}
+      />
 
       <motion.div
-        variants={stagger(0.1)}
+        variants={stagger(0.08)}
         initial="hidden"
         whileInView="show"
         viewport={viewportOnce}
-        className="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 items-start"
+        className="grid lg:grid-cols-[1.15fr_0.85fr] gap-8 lg:gap-12 items-start"
       >
         <motion.div variants={scaleIn}>
           {project.images.length === 0 && (
-            <Card hover={false} className="aspect-video flex flex-col items-center justify-center gap-2 text-text-muted">
-              <ImageOff className="w-8 h-8" aria-hidden="true" />
+            <div className="rounded-xl border border-border bg-card aspect-video flex flex-col items-center justify-center gap-2 text-text-muted">
+              <ImageOff className="w-7 h-7" aria-hidden="true" />
               <p className="text-sm">Screenshots coming soon</p>
-            </Card>
+            </div>
           )}
 
           {project.images.length === 1 && (
-            <div className="rounded-2xl border border-border bg-card shadow-card overflow-hidden">
-              <div className="flex items-center gap-2 px-4 py-3 border-b border-border bg-bg-secondary">
-                <span className="w-3 h-3 rounded-full bg-danger/70" aria-hidden="true" />
-                <span className="w-3 h-3 rounded-full bg-warning/70" aria-hidden="true" />
-                <span className="w-3 h-3 rounded-full bg-success/70" aria-hidden="true" />
-              </div>
+            <div className="rounded-xl border border-border bg-card overflow-hidden">
               <div className="relative aspect-video">
-                <Image src={project.images[0]} alt={`${project.title} screenshot`} fill className="object-cover" />
+                <Image
+                  src={project.images[0]}
+                  alt={`${project.title} screenshot`}
+                  fill
+                  className="object-cover"
+                />
               </div>
             </div>
           )}
 
           {project.images.length > 1 && (
             <div className="grid grid-cols-2 gap-3">
-              {project.images.map((src) => (
-                <div key={src} className="relative aspect-video rounded-xl overflow-hidden border border-border">
-                  <Image src={src} alt={`${project.title} screenshot`} fill className="object-cover" />
+              {project.images.map((src, i) => (
+                <div
+                  key={src}
+                  className={`relative rounded-xl overflow-hidden border border-border bg-card ${
+                    i === 0 ? "col-span-2 aspect-video" : "aspect-[16/10]"
+                  }`}
+                >
+                  <Image
+                    src={src}
+                    alt={`${project.title} screenshot ${i + 1}`}
+                    fill
+                    className="object-cover"
+                  />
                 </div>
               ))}
             </div>
@@ -76,37 +90,46 @@ const FeaturedProject = () => {
         </motion.div>
 
         <motion.div variants={fadeUp} className="flex flex-col gap-6">
-          <span className="w-max text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full bg-warning/10 text-warning border border-warning/30">
-            {project.status}
-          </span>
+          {project.status && (
+            <p className="font-mono text-xs text-accent tabular-nums">
+              Status · {project.status}
+            </p>
+          )}
 
-          <p className="text-text-secondary leading-relaxed">{project.overview}</p>
+          <p className="text-[15px] text-text-secondary leading-relaxed">
+            {project.overview}
+          </p>
 
-          <div className="flex flex-wrap gap-2">
-            {project.stack.map((tech) => (
-              <span
-                key={tech}
-                className="text-xs font-medium px-3 py-1 rounded-full bg-bg-secondary border border-border text-text-secondary"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
+          {project.stack.length > 0 && (
+            <div className="border-t border-border pt-4">
+              <p className="text-xs font-medium text-text-muted mb-1.5">Stack</p>
+              <p className="font-mono text-xs leading-relaxed text-text-secondary">
+                {project.stack.join(" · ")}
+              </p>
+            </div>
+          )}
 
-          <Card hover={false} className="p-5">
-            <h3 className="text-sm font-semibold text-text mb-3">Build Progress</h3>
-            <ul className="grid sm:grid-cols-2 gap-2.5">
-              {project.statusSteps.map((step) => (
-                <li key={step.label} className="flex items-center gap-2 text-sm text-text-secondary">
-                  {STATUS_ICON[step.state]}
-                  <span>{step.label}</span>
-                  <span className="text-xs text-text-muted ml-auto">{STATUS_LABEL[step.state]}</span>
-                </li>
-              ))}
-            </ul>
-          </Card>
+          {project.statusSteps.length > 0 && (
+            <div className="border-t border-border pt-4">
+              <h3 className="text-sm font-medium text-text mb-3">Build progress</h3>
+              <ul className="divide-y divide-border border-t border-border">
+                {project.statusSteps.map((step) => (
+                  <li
+                    key={step.label}
+                    className="flex items-center gap-2.5 py-2.5 text-sm text-text-secondary"
+                  >
+                    {STATUS_ICON[step.state]}
+                    <span>{step.label}</span>
+                    <span className="font-mono text-xs text-text-muted ml-auto tabular-nums">
+                      {STATUS_LABEL[step.state]}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 pt-1">
             <Button href={project.github} variant="outline" icon={Github}>
               GitHub
             </Button>

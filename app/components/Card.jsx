@@ -1,8 +1,10 @@
-const Card = ({ as: Tag = "div", hover = true, className = "", children, ...props }) => {
+const Card = ({ as: Tag = "div", hover = false, className = "", children, ...props }) => {
   return (
     <Tag
-      className={`bg-card border border-border rounded-2xl shadow-card ${
-        hover ? "transition-all duration-300 hover:border-accent/40 hover:shadow-glow" : ""
+      className={`bg-card border border-border rounded-xl ${
+        hover
+          ? "transition-colors duration-200 hover:border-border-strong hover:bg-card-elevated"
+          : ""
       } ${className}`}
       {...props}
     >

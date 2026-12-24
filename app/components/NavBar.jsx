@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import {
-  ArrowRight,
   BriefcaseBusiness,
   Code2,
+  Download,
   FolderKanban,
   House,
   Mail,
@@ -14,12 +14,16 @@ import ThemeToggle from "./ThemeToggle";
 import { usePortfolio } from "@/app/context/PortfolioContext";
 
 const NAV_LINKS = [
-  { href: "#top", label: "Home", id: "top", icon: House },
   { href: "#about", label: "About", id: "about", icon: UserRound },
   { href: "#experience", label: "Experience", id: "experience", icon: BriefcaseBusiness },
   { href: "#skills", label: "Skills", id: "skills", icon: Code2 },
   { href: "#projects", label: "Projects", id: "projects", icon: FolderKanban },
   { href: "#contact", label: "Contact", id: "contact", icon: Mail },
+];
+
+const MOBILE_LINKS = [
+  { href: "#top", label: "Home", id: "top", icon: House },
+  ...NAV_LINKS,
 ];
 
 const NavBar = () => {
@@ -28,18 +32,18 @@ const NavBar = () => {
   const [activeId, setActiveId] = useState("top");
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 50);
+    const onScroll = () => setIsScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    const sections = NAV_LINKS.map((link) =>
+    const sections = MOBILE_LINKS.map((link) =>
       document.getElementById(link.id)
     ).filter(Boolean);
 
-    if (!sections.length) return;
+    if (!sections.length) return undefined;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -54,86 +58,81 @@ const NavBar = () => {
     return () => observer.disconnect();
   }, []);
 
+  const resumeHref = personal.resumeUrl?.startsWith("/api/files/")
+    ? `${personal.resumeUrl}${personal.resumeUrl.includes("?") ? "&" : "?"}download=1`
+    : personal.resumeUrl || "/Thogiri_ChandraSekharRao.pdf";
+
   return (
     <>
-      <nav
-        className={
-          "fixed left-0 right-0 top-0 z-50 w-full transition-all duration-300 " +
-          (isScrolled
-            ? "bg-bg/80 py-3 backdrop-blur-lg lg:border-b lg:border-border"
-            : "bg-transparent py-5")
-        }
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
+          isScrolled
+            ? "bg-bg/92 backdrop-blur-md border-b border-border"
+            : "bg-bg/70 backdrop-blur-sm border-b border-transparent"
+        }`}
       >
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 lg:px-8">
-          <a href="#top" className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-accent/30 bg-accent/10 text-sm font-bold text-accent">
-              CS
-            </span>
-            <span className="hidden font-semibold text-text sm:inline">
-              Chandra Sekhar
-            </span>
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-5 sm:px-8 lg:px-12">
+          {/* Zone 1: Single-line wordmark */}
+          <a
+            href="#top"
+            className="font-display text-base font-bold tracking-[-0.025em] text-text whitespace-nowrap shrink-0 transition-colors hover:text-accent"
+          >
+            Chandra Sekhar
           </a>
 
-          <ul className="hidden items-center gap-1 md:flex">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
+          {/* Zone 2: 5 clean single-line text nav links */}
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+            {NAV_LINKS.map((link) => {
+              const active = activeId === link.id;
+              return (
                 <a
+                  key={link.href}
                   href={link.href}
-                  className={
-                    "rounded-full px-4 py-2 text-sm transition-colors " +
-                    (activeId === link.id
-                      ? "bg-accent/10 font-medium text-accent"
-                      : "text-text-secondary hover:text-text")
-                  }
-                  aria-current={activeId === link.id ? "true" : undefined}
+                  aria-current={active ? "true" : undefined}
+                  className={`accent-underline text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                    active ? "text-text" : "text-text-secondary hover:text-text"
+                  }`}
                 >
                   {link.label}
                 </a>
-              </li>
-            ))}
-          </ul>
+              );
+            })}
+          </nav>
 
-          <div className="flex items-center gap-3">
+          {/* Zone 3: Theme toggle + primary Resume action */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <ThemeToggle />
             <a
-              href={
-                personal.resumeUrl?.startsWith("/api/files/")
-                  ? `${personal.resumeUrl}${personal.resumeUrl.includes("?") ? "&" : "?"}download=1`
-                  : personal.resumeUrl
-              }
+              href={resumeHref}
               download
-              className="hidden items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90 lg:inline-flex"
+              className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-xs font-medium text-accent-ink whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
             >
-              Resume
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Resume</span>
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
         </div>
-      </nav>
+      </header>
 
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-3 bottom-3 z-50 rounded-2xl border border-border bg-card/90 px-2 py-2 shadow-glow backdrop-blur-xl md:hidden"
-        style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-bg/95 backdrop-blur-md md:hidden"
+        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        <ul className="grid grid-cols-6 items-center">
-          {NAV_LINKS.map((link) => {
+        <ul className="grid grid-cols-6">
+          {MOBILE_LINKS.map((link) => {
             const Icon = link.icon;
             const active = activeId === link.id;
-
             return (
               <li key={link.href}>
                 <a
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  className={
-                    "mx-0.5 flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-[9px] font-medium transition-all " +
-                    (active
-                      ? "bg-accent/10 text-accent"
-                      : "text-text-muted hover:text-text")
-                  }
+                  className={`flex min-h-[52px] flex-col items-center justify-center gap-1 text-[10px] font-medium whitespace-nowrap transition-colors ${
+                    active ? "text-accent" : "text-text-muted hover:text-text"
+                  }`}
                 >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{link.label}</span>
                 </a>
               </li>

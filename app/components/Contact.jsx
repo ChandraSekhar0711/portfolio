@@ -10,7 +10,9 @@ import SectionWrapper from "./SectionWrapper";
 import Button from "./Button";
 
 const inputClasses =
-  "w-full p-3 outline-none border border-border rounded-xl bg-card text-text placeholder:text-text-muted focus:border-accent focus:ring-2 focus:ring-accent/20 transition-colors";
+  "w-full px-3.5 py-2.5 text-sm outline-none border border-border rounded-lg bg-card text-text placeholder:text-text-muted focus:border-accent focus:ring-2 focus:ring-accent/20 transition-colors";
+
+const labelClasses = "mb-1.5 block text-xs font-medium text-text-secondary";
 
 const errorClasses = "text-danger text-xs mt-1.5";
 
@@ -68,56 +70,47 @@ const Contact = () => {
     }
   };
 
+  const links = [
+    { label: personal.email, href: `mailto:${personal.email}`, icon: Mail, external: false, caption: "Email" },
+    { label: "LinkedIn", href: personal.links.linkedin, icon: Linkedin, external: true, caption: "Profile" },
+    { label: "GitHub", href: personal.links.github, icon: Github, external: true, caption: "Code" },
+    { label: "LeetCode", href: personal.links.leetcode, icon: Code2, external: true, caption: "Algorithms" },
+  ];
+
   return (
-    <SectionWrapper id="contact">
+    <SectionWrapper id="contact" bordered>
       <SectionHeading
-        eyebrow="Connect With Me"
+        index="07"
+        eyebrow="Contact"
         title="Let's build something useful."
-        subtitle="Whether you're hiring, collaborating on a project, or simply want to connect, feel free to reach out."
+        subtitle="Open to engineering roles, product collaborations, and technical conversations."
       />
 
-      <div className="grid lg:grid-cols-[1fr_1.3fr] gap-10 max-w-4xl mx-auto">
+      <div className="grid lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-16 items-start">
         <motion.div
           variants={fadeUp}
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="flex flex-col gap-4"
+          className="border-t border-border divide-y divide-border"
         >
-          <a
-            href={`mailto:${personal.email}`}
-            className="flex items-center gap-3 text-text-secondary hover:text-accent transition-colors"
-          >
-            <Mail className="w-4 h-4" aria-hidden="true" />
-            {personal.email}
-          </a>
-          <a
-            href={personal.links.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-3 text-text-secondary hover:text-accent transition-colors"
-          >
-            <Linkedin className="w-4 h-4" aria-hidden="true" />
-            LinkedIn
-          </a>
-          <a
-            href={personal.links.github}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-3 text-text-secondary hover:text-accent transition-colors"
-          >
-            <Github className="w-4 h-4" aria-hidden="true" />
-            GitHub
-          </a>
-          <a
-            href={personal.links.leetcode}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-3 text-text-secondary hover:text-accent transition-colors"
-          >
-            <Code2 className="w-4 h-4" aria-hidden="true" />
-            LeetCode
-          </a>
+          {links.map((item) => (
+            <a
+              key={item.caption}
+              href={item.href}
+              target={item.external ? "_blank" : undefined}
+              rel={item.external ? "noreferrer" : undefined}
+              className="group flex items-center justify-between gap-4 py-4 text-sm transition-colors hover:text-accent"
+            >
+              <span className="flex items-center gap-3 text-text-secondary group-hover:text-accent min-w-0">
+                <item.icon className="w-4 h-4 shrink-0 text-text-muted group-hover:text-accent transition-colors" aria-hidden="true" />
+                <span className="truncate font-medium">{item.label}</span>
+              </span>
+              <span className="font-mono text-xs text-text-muted shrink-0">
+                {item.caption}
+              </span>
+            </a>
+          ))}
         </motion.div>
 
         <motion.form
@@ -127,12 +120,12 @@ const Contact = () => {
           viewport={viewportOnce}
           onSubmit={onSubmit}
           noValidate
-          className="flex flex-col gap-5"
+          className="rounded-xl border border-border bg-card p-6 sm:p-7 flex flex-col gap-5"
         >
           <div className="grid sm:grid-cols-2 gap-5">
             {FIELDS.slice(0, 2).map((field) => (
               <div key={field.name}>
-                <label htmlFor={field.name} className="sr-only">
+                <label htmlFor={field.name} className={labelClasses}>
                   {field.label}
                 </label>
                 <input
@@ -154,14 +147,14 @@ const Contact = () => {
           </div>
 
           <div>
-            <label htmlFor="subject" className="sr-only">
+            <label htmlFor="subject" className={labelClasses}>
               Subject
             </label>
             <input
               type="text"
               name="subject"
               id="subject"
-              placeholder="Subject"
+              placeholder="What's this about?"
               aria-invalid={Boolean(errors.subject)}
               aria-describedby={errors.subject ? "subject-error" : undefined}
               className={inputClasses}
@@ -174,14 +167,14 @@ const Contact = () => {
           </div>
 
           <div>
-            <label htmlFor="message" className="sr-only">
+            <label htmlFor="message" className={labelClasses}>
               Message
             </label>
             <textarea
               name="message"
               id="message"
               rows="5"
-              placeholder="Your message"
+              placeholder="Share a bit about the role, project, or timeline."
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? "message-error" : undefined}
               className={inputClasses}
@@ -193,29 +186,30 @@ const Contact = () => {
             )}
           </div>
 
-          <Button
-            type="submit"
-            variant="primary"
-            size="lg"
-            loading={status === "loading"}
-            className="w-max"
-          >
-            Send Message
-          </Button>
+          <div className="flex flex-wrap items-center gap-4 pt-1">
+            <Button
+              type="submit"
+              variant="primary"
+              size="md"
+              loading={status === "loading"}
+            >
+              Send Message
+            </Button>
 
-          <div aria-live="polite">
-            {status === "success" && (
-              <p className="flex items-center gap-2 text-success text-sm">
-                <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-                Message sent successfully. I&apos;ll get back to you soon.
-              </p>
-            )}
-            {status === "error" && (
-              <p className="flex items-center gap-2 text-danger text-sm">
-                <AlertCircle className="w-4 h-4" aria-hidden="true" />
-                Something went wrong. Please try again or email me directly.
-              </p>
-            )}
+            <div aria-live="polite" className="text-sm">
+              {status === "success" && (
+                <p className="flex items-center gap-2 text-success">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  Message sent. I&apos;ll get back to you soon.
+                </p>
+              )}
+              {status === "error" && (
+                <p className="flex items-center gap-2 text-danger">
+                  <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  Something went wrong. Please email me directly.
+                </p>
+              )}
+            </div>
           </div>
         </motion.form>
       </div>

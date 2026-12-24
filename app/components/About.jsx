@@ -1,87 +1,112 @@
 "use client";
 
 import * as motion from "motion/react-client";
-import { GraduationCap, Award } from "lucide-react";
 import { fadeUp, scaleIn, viewportOnce } from "@/app/lib/motion";
 import { usePortfolio } from "@/app/context/PortfolioContext";
 import SectionHeading from "./SectionHeading";
 import SectionWrapper from "./SectionWrapper";
-import Card from "./Card";
 import Image from "next/image";
 import portfolioImage from "../../assets/portfolio.jpg";
 
 const About = () => {
   const { profile: personal, education, certifications } = usePortfolio();
-  return (
-    <SectionWrapper id="about">
-      <SectionHeading eyebrow="Introduction" title="About Me" />
 
-      <div className="flex w-full flex-col lg:flex-row items-center gap-16 lg:gap-20">
+  return (
+    <SectionWrapper id="about" bordered={false}>
+      <div className="grid lg:grid-cols-[0.82fr_1.18fr] gap-12 lg:gap-20 items-start">
         <motion.div
           variants={scaleIn}
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="w-56 sm:w-72 shrink-0"
+          className="mx-auto w-full max-w-[340px] lg:mx-0"
         >
-          <Card
-            hover={true}
-            className="relative aspect-9/12 w-full overflow-hidden text-text-muted"
-          >
-            <Image src={portfolioImage} alt="Portrait of Chandra Sekhar Rao" fill className="object-cover" />
-          </Card>
+          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-border bg-bg-secondary">
+            <Image
+              src={portfolioImage}
+              alt={`Portrait of ${personal.name}`}
+              fill
+              className="object-cover"
+              sizes="(min-width: 1024px) 340px, 90vw"
+            />
+          </div>
+          <p className="mt-3 text-xs text-text-muted">
+            {personal.shortName} · {personal.location}
+          </p>
         </motion.div>
 
-        <div className="flex-1 flex flex-col gap-5">
-          <motion.p
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={viewportOnce}
-            className="text-text-secondary leading-relaxed"
-          >
-            I&apos;m a software engineer with {personal.yearsExperience}+ years of experience working across frontend
-            development, full-stack applications, cloud infrastructure and production engineering. My
-            primary focus is building modern web applications with React.js, JavaScript and Next.js. I
-            also work with Node.js, Python, REST APIs, AWS and cloud-native technologies.
-          </motion.p>
-          <motion.p
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={viewportOnce}
-            className="text-text-secondary leading-relaxed"
-          >
-            Alongside application development, I&apos;ve worked with CI/CD pipelines, Docker, Git and
-            production support, giving me a broader understanding of how software moves from
-            development to production and how systems are maintained reliably. I enjoy solving
-            practical engineering problems, improving user experiences, and continuously learning.
-          </motion.p>
+        <div className="flex flex-col">
+          <SectionHeading
+            index="01"
+            eyebrow="About"
+            title="Engineering interfaces that hold up in production."
+            align="left"
+          />
 
           <motion.div
             variants={fadeUp}
             initial="hidden"
             whileInView="show"
             viewport={viewportOnce}
-            className="grid sm:grid-cols-2 gap-4 mt-2"
+            className="space-y-4 text-base text-text-secondary leading-relaxed max-w-[64ch]"
           >
-            <Card className="p-5 flex items-start gap-3">
-              <GraduationCap className="w-5 h-5 text-accent shrink-0 mt-0.5" aria-hidden="true" />
+            <p>
+              I&apos;m a software engineer with{" "}
+              <span className="tabular-nums text-text font-medium">
+                {personal.yearsExperience}+
+              </span>{" "}
+              years of experience spanning frontend engineering, full-stack
+              application development, cloud infrastructure, and production
+              reliability. My core focus is building fast, maintainable web
+              experiences with React.js, JavaScript, and Next.js.
+            </p>
+            <p>
+              Beyond the UI layer, I work with Node.js, Python, REST APIs, AWS,
+              Docker, and CI/CD pipelines—giving me end-to-end perspective on
+              how features move from code review to stable production systems.
+            </p>
+          </motion.div>
+
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="show"
+            viewport={viewportOnce}
+            className="mt-10 divide-y divide-border border-y border-border"
+          >
+            <div className="py-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
               <div>
-                <h3 className="font-semibold text-text text-sm">{education.degree}</h3>
-                <p className="text-text-muted text-sm mt-0.5">
-                  {education.school}, {education.location}
+                <p className="text-xs font-medium text-text-muted">Education</p>
+                <h3 className="mt-0.5 text-base font-semibold text-text">
+                  {education?.degree}
+                </h3>
+                <p className="text-sm text-text-secondary">
+                  {education?.school} · {education?.location}
                 </p>
               </div>
-            </Card>
-            {certifications.map((cert) => (
-              <Card key={cert.title} className="p-5 flex items-start gap-3">
-                <Award className="w-5 h-5 text-accent shrink-0 mt-0.5" aria-hidden="true" />
+              <span className="text-xs font-mono tabular-nums text-text-muted shrink-0">
+                {education?.duration}
+              </span>
+            </div>
+
+            {(certifications || []).map((cert) => (
+              <div
+                key={cert.title}
+                className="py-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1"
+              >
                 <div>
-                  <h3 className="font-semibold text-text text-sm">{cert.title}</h3>
-                  <p className="text-text-muted text-sm mt-0.5">{cert.issuer}</p>
+                  <p className="text-xs font-medium text-text-muted">Certification</p>
+                  <h3 className="mt-0.5 text-base font-semibold text-text">
+                    {cert.title}
+                  </h3>
+                  <p className="text-sm text-text-secondary">{cert.issuer}</p>
                 </div>
-              </Card>
+                {cert.duration && (
+                  <span className="text-xs font-mono tabular-nums text-text-muted shrink-0">
+                    {cert.duration}
+                  </span>
+                )}
+              </div>
             ))}
           </motion.div>
         </div>

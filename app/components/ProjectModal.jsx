@@ -87,14 +87,14 @@ const ProjectModal = ({ project, onClose }) => {
             aria-modal="true"
             aria-labelledby="project-modal-title"
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl bg-card border border-border shadow-glow"
+            className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-xl bg-card border border-border shadow-[var(--shadow-elevated)] focus:outline-none"
           >
             <button
               onClick={onClose}
               aria-label="Close project details"
-              className="absolute right-4 top-4 z-10 w-9 h-9 flex items-center justify-center rounded-full bg-bg-secondary text-text-secondary hover:text-accent transition-colors"
+              className="absolute right-4 top-4 z-10 w-9 h-9 flex items-center justify-center rounded-lg bg-bg/90 border border-border text-text hover:text-accent hover:border-border-strong transition-colors"
             >
-              <X className="w-5 h-5" aria-hidden="true" />
+              <X className="w-4 h-4" aria-hidden="true" />
             </button>
 
             {project.images?.length > 0 && (
@@ -106,10 +106,17 @@ const ProjectModal = ({ project, onClose }) => {
             )}
 
             <div className="p-6 sm:p-8">
-              <h2 id="project-modal-title" className="text-2xl font-bold text-text mb-1">
+              {project.status && (
+                <p className="font-mono text-xs text-accent mb-1.5 tabular-nums">
+                  {project.status}
+                </p>
+              )}
+              <h2 id="project-modal-title" className="font-display text-2xl font-semibold tracking-tight text-text mb-1.5">
                 {project.title}
               </h2>
-              <p className="text-text-secondary mb-5">{project.tagline}</p>
+              <p className="text-sm text-text-secondary mb-5 leading-relaxed">
+                {project.tagline}
+              </p>
 
               <div className="flex flex-wrap gap-3 mb-6">
                 {project.demo && (
@@ -124,28 +131,30 @@ const ProjectModal = ({ project, onClose }) => {
                 )}
               </div>
 
-              <div className="flex flex-col gap-5">
+              <div className="flex flex-col gap-5 border-t border-border pt-5">
                 {SECTIONS.map(
                   (section) =>
                     project[section.key] && (
                       <div key={section.key}>
-                        <h3 className="text-sm font-semibold uppercase tracking-wider text-accent mb-1.5">
+                        <h3 className="text-sm font-medium text-text mb-1.5">
                           {section.label}
                         </h3>
-                        <p className="text-text-secondary text-sm leading-relaxed">{project[section.key]}</p>
+                        <p className="text-text-secondary text-sm leading-relaxed">
+                          {project[section.key]}
+                        </p>
                       </div>
                     )
                 )}
 
                 {project.features?.length > 0 && (
                   <div>
-                    <h3 className="text-sm font-semibold uppercase tracking-wider text-accent mb-2">
-                      Key Features
+                    <h3 className="text-sm font-medium text-text mb-2">
+                      Key features
                     </h3>
                     <ul className="flex flex-col gap-1.5">
                       {project.features.map((feature) => (
-                        <li key={feature} className="text-sm text-text-secondary flex gap-2">
-                          <span className="text-accent mt-1">▪</span>
+                        <li key={feature} className="text-sm text-text-secondary flex gap-2.5">
+                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
                           <span>{feature}</span>
                         </li>
                       ))}
@@ -153,37 +162,27 @@ const ProjectModal = ({ project, onClose }) => {
                   </div>
                 )}
 
-                <div>
-                  <h3 className="text-sm font-semibold uppercase tracking-wider text-accent mb-2">
-                    Tech Stack
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {project.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="text-xs font-medium px-3 py-1 rounded-full bg-bg-secondary border border-border text-text-secondary"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {project.contribution && (
-                  <div>
-                    <h3 className="text-sm font-semibold uppercase tracking-wider text-accent mb-1.5">
-                      My Contribution
+                {project.stack?.length > 0 && (
+                  <div className="border-t border-border pt-4">
+                    <h3 className="text-xs font-medium text-text-muted mb-1.5">
+                      Tech stack
                     </h3>
-                    <p className="text-text-secondary text-sm leading-relaxed">{project.contribution}</p>
+                    <p className="font-mono text-xs leading-relaxed text-text-secondary">
+                      {project.stack.join(" · ")}
+                    </p>
                   </div>
                 )}
 
-                <div>
-                  <h3 className="text-sm font-semibold uppercase tracking-wider text-accent mb-1.5">
-                    Current Status
-                  </h3>
-                  <p className="text-text-secondary text-sm leading-relaxed">{project.status}</p>
-                </div>
+                {project.contribution && (
+                  <div className="border-t border-border pt-4">
+                    <h3 className="text-xs font-medium text-text-muted mb-1.5">
+                      My contribution
+                    </h3>
+                    <p className="text-text-secondary text-sm leading-relaxed">
+                      {project.contribution}
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           </motion.div>

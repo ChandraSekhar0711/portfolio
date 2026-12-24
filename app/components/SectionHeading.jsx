@@ -1,8 +1,8 @@
 import * as motion from "motion/react-client";
 import { fadeUp, viewportOnce } from "@/app/lib/motion";
 
-const SectionHeading = ({ eyebrow, title, subtitle, align = "center" }) => {
-  const alignment = align === "left" ? "text-left mx-0" : "text-center mx-auto";
+const SectionHeading = ({ eyebrow, title, subtitle, align = "left", index }) => {
+  const alignment = align === "center" ? "text-center mx-auto" : "text-left mx-0";
 
   return (
     <motion.div
@@ -10,15 +10,29 @@ const SectionHeading = ({ eyebrow, title, subtitle, align = "center" }) => {
       initial="hidden"
       whileInView="show"
       viewport={viewportOnce}
-      className={`mb-14 max-w-2xl ${alignment}`}
+      className={`mb-12 max-w-2xl ${alignment}`}
     >
-      {eyebrow && (
-        <p className="text-sm uppercase tracking-[0.2em] text-accent font-semibold mb-3">
-          {eyebrow}
+      {(index || eyebrow) && (
+        <p className="mb-3 flex items-center gap-2 text-sm font-medium text-accent">
+          {index && (
+            <span className="font-mono tabular-nums text-text-muted">{index}</span>
+          )}
+          {index && eyebrow && (
+            <span aria-hidden="true" className="text-border-strong">
+              /
+            </span>
+          )}
+          {eyebrow && <span>{eyebrow}</span>}
         </p>
       )}
-      <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-text">{title}</h2>
-      {subtitle && <p className="text-text-secondary mt-4 leading-relaxed">{subtitle}</p>}
+      <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.12] text-text">
+        {title}
+      </h2>
+      {subtitle && (
+        <p className="mt-3.5 text-base text-text-secondary leading-relaxed max-w-[62ch]">
+          {subtitle}
+        </p>
+      )}
     </motion.div>
   );
 };

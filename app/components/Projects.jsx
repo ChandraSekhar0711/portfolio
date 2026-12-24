@@ -15,11 +15,12 @@ const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
 
   return (
-    <SectionWrapper id="projects" className="bg-bg-secondary/40">
+    <SectionWrapper id="projects" bordered className="bg-bg-secondary/35">
       <SectionHeading
-        eyebrow="My Portfolio"
+        index="06"
+        eyebrow="Selected Work"
         title="Projects"
-        subtitle="A closer look at what I'm building. Scroll to explore each project."
+        subtitle="A curated archive of full-stack applications and product builds."
       />
 
       <motion.div

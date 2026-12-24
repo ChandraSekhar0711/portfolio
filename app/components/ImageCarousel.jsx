@@ -47,9 +47,9 @@ const ImageCarousel = ({ images, alt }) => {
             <button
               onClick={() => goTo(index - 1)}
               aria-label="Previous image"
-              className="w-9 h-9 flex items-center justify-center rounded-full bg-bg/80 backdrop-blur border border-border text-text hover:text-accent transition-colors"
+              className="w-9 h-9 flex items-center justify-center rounded-lg bg-bg/90 border border-border text-text hover:text-accent hover:border-border-strong transition-colors"
             >
-              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             </button>
           </Tooltip>
           <Tooltip
@@ -59,9 +59,9 @@ const ImageCarousel = ({ images, alt }) => {
             <button
               onClick={() => goTo(index + 1)}
               aria-label="Next image"
-              className="w-9 h-9 flex items-center justify-center rounded-full bg-bg/80 backdrop-blur border border-border text-text hover:text-accent transition-colors"
+              className="w-9 h-9 flex items-center justify-center rounded-lg bg-bg/90 border border-border text-text hover:text-accent hover:border-border-strong transition-colors"
             >
-              <ChevronRight className="w-5 h-5" aria-hidden="true" />
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </Tooltip>
 
@@ -72,8 +72,8 @@ const ImageCarousel = ({ images, alt }) => {
                 onClick={() => setIndex(i)}
                 aria-label={`Go to image ${i + 1} of ${images.length}`}
                 aria-current={i === index}
-                className={`h-1.5 rounded-full transition-all ${
-                  i === index ? "w-5 bg-accent" : "w-1.5 bg-bg/70 border border-border"
+                className={`h-1 rounded-sm transition-all ${
+                  i === index ? "w-6 bg-accent" : "w-2 bg-bg/80 border border-border"
                 }`}
               />
             ))}

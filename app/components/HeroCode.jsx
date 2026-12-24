@@ -2,42 +2,59 @@ import * as motion from "motion/react-client";
 import { fadeUp, stagger } from "@/app/lib/motion";
 
 const CODE_LINES = [
-  { key: "frontend", label: "frontend", value: '["React", "Next.js"]' },
-  { key: "backend", label: "backend", value: '["Node.js", "Python"]' },
-  { key: "cloud", label: "cloud", value: '["AWS"]' },
-  { key: "devops", label: "devops", value: '["Docker", "CI/CD"]' },
-  {key:"AI", label:"AI", value:'["LLM","RAG(Basics)"]'}
+  { num: "01", key: "role", value: '"Frontend & Full-Stack Engineer"' },
+  { num: "02", key: "frontend", value: '["React.js", "Next.js", "JavaScript"]' },
+  { num: "03", key: "backend", value: '["Node.js", "Python", "REST APIs"]' },
+  { num: "04", key: "cloud", value: '["AWS (EC2, S3, Lambda)"]' },
+  { num: "05", key: "delivery", value: '["Docker", "CI/CD", "Splunk"]' },
+  { num: "06", key: "focus", value: '["Reliability", "Clean Architecture"]' },
 ];
 
 const HeroCode = () => {
   return (
     <motion.div
-      variants={stagger(0.08, 0.3)}
+      variants={stagger(0.05, 0.15)}
       initial="hidden"
       animate="show"
-      className="relative rounded-2xl border border-border bg-card shadow-card overflow-hidden font-mono text-sm"
+      className="flex h-full flex-col justify-between overflow-hidden rounded-xl border border-border bg-card font-mono text-[13px] shadow-card"
     >
-      <div className="flex items-center gap-2 px-4 py-3 border-b border-border bg-bg-secondary">
-        <span className="w-3 h-3 rounded-full bg-danger/70" aria-hidden="true" />
-        <span className="w-3 h-3 rounded-full bg-warning/70" aria-hidden="true" />
-        <span className="w-3 h-3 rounded-full bg-success/70" aria-hidden="true" />
-        <span className="ml-3 text-xs text-text-muted">engineer.js</span>
+      <div className="flex items-center justify-between border-b border-border bg-bg-secondary px-5 py-3 text-xs text-text-muted">
+        <span>engineer.config.ts</span>
+        <span>TypeScript</span>
       </div>
 
-      <div className="p-6 leading-7">
-        <p className="text-text-secondary">
-          <span className="text-accent-2">const</span> engineer = {"{"}
+      <div className="flex-1 p-5 sm:p-6 leading-7 overflow-x-auto">
+        <p className="text-text-muted">
+          <span className="text-accent font-medium">export const</span>{" "}
+          <span className="text-text">profile</span> = {"{"}
         </p>
-        {CODE_LINES.map((line) => (
-          <motion.p key={line.key} variants={fadeUp} className="pl-4 text-text-secondary">
-            <span className="text-text">{line.label}</span>:{" "}
-            <span className="text-accent">{line.value}</span>,
-          </motion.p>
-        ))}
-        <p className="text-text-secondary">
-          {"}"}
-          <span className="inline-block w-2 h-4 ml-1 bg-accent align-middle animate-pulse" aria-hidden="true" />
-        </p>
+
+        <div className="my-1.5 space-y-0.5">
+          {CODE_LINES.map((line) => (
+            <motion.div
+              key={line.key}
+              variants={fadeUp}
+              className="grid grid-cols-[1.75rem_auto] gap-3 whitespace-nowrap"
+            >
+              <span className="select-none tabular-nums text-text-muted/60 text-right">
+                {line.num}
+              </span>
+              <p className="text-text-secondary">
+                <span className="text-text">{line.key}</span>
+                <span className="text-text-muted">:</span>{" "}
+                <span className="text-accent">{line.value}</span>
+                <span className="text-text-muted">,</span>
+              </p>
+            </motion.div>
+          ))}
+        </div>
+
+        <p className="text-text-muted">{"};"}</p>
+      </div>
+
+      <div className="flex items-center justify-between border-t border-border px-5 py-2.5 text-[11px] text-text-muted tabular-nums">
+        <span>Production systems · Full-stack UI</span>
+        <span>UTF-8</span>
       </div>
     </motion.div>
   );
