@@ -2,52 +2,40 @@
 
 import { useState } from "react";
 import * as motion from "motion/react-client";
-import { fadeUp, viewportOnce } from "@/app/lib/motion";
+import { fadeUp, stagger, viewportOnce } from "@/app/lib/motion";
 import { usePortfolio } from "@/app/context/PortfolioContext";
 import SectionHeading from "./SectionHeading";
 import SectionWrapper from "./SectionWrapper";
 import ProjectCard from "./ProjectCard";
 import ProjectModal from "./ProjectModal";
-import ProjectShowcase from "./ProjectShowcase";
 
 const Projects = () => {
   const { projects } = usePortfolio();
   const [selectedProject, setSelectedProject] = useState(null);
 
   return (
-    <SectionWrapper id="projects" bordered className="bg-bg-secondary/35">
+    <SectionWrapper id="projects" className="bg-bg-secondary/40">
       <SectionHeading
-        index="06"
-        eyebrow="Selected Work"
+        eyebrow="My Portfolio"
         title="Projects"
-        subtitle="A curated archive of full-stack applications and product builds."
+        subtitle="A closer look at what I'm building. Click a card for the full story."
       />
 
       <motion.div
-        variants={fadeUp}
+        variants={stagger(0.12)}
         initial="hidden"
         whileInView="show"
         viewport={viewportOnce}
+        className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
       >
-        <ProjectShowcase projects={projects} />
+        {projects.map((project) => (
+          <motion.div key={project.slug} variants={fadeUp}>
+            <ProjectCard project={project} onOpen={setSelectedProject} />
+          </motion.div>
+        ))}
       </motion.div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:hidden">
-        {projects.map((project) => (
-          <ProjectCard
-            key={project.slug}
-            project={project}
-            onOpen={setSelectedProject}
-          />
-        ))}
-      </div>
-
-      <div className="lg:hidden">
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
-      </div>
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </SectionWrapper>
   );
 };

@@ -23,7 +23,7 @@ import Card from "../Card";
 import Button from "../Button";
 
 const INPUT_CLASS =
-  "w-full rounded-lg border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20";
+  "w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20";
 const LABEL_CLASS = "mb-1.5 block text-xs font-medium text-text-secondary";
 
 function linesToArray(text) {
@@ -255,7 +255,7 @@ export function ProfileEditor({
 
         <div className="flex flex-col gap-4 rounded-xl border border-border bg-bg p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-accent-soft text-accent">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
               <FileText className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
@@ -304,7 +304,7 @@ export function ProfileEditor({
               type="button"
               onClick={() => resumeInputRef.current?.click()}
               disabled={uploadingResume || saving}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-xs font-medium text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-text px-3.5 py-2 text-xs font-medium text-bg transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               {uploadingResume ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -1032,7 +1032,7 @@ export function CollectionEditor({
                       type="button"
                       onClick={() => addImageInputRef.current?.click()}
                       disabled={uploadingImage || saving}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-xs font-medium text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-text px-3 py-1.5 text-xs font-medium text-bg transition-opacity hover:opacity-90 disabled:opacity-50"
                     >
                       {uploadingImage ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />

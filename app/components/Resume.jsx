@@ -3,7 +3,21 @@
 import { FileText, Download } from "lucide-react";
 import { usePortfolio } from "@/app/context/PortfolioContext";
 import SectionWrapper from "./SectionWrapper";
+import Card from "./Card";
 import Button from "./Button";
+
+const HIGHLIGHTS = [
+  "React.js",
+  "JavaScript",
+  "Next.js",
+  "Node.js",
+  "Python",
+  "AWS",
+  "CI/CD",
+  "Docker",
+  "Git",
+  "Production Engineering",
+];
 
 const Resume = () => {
   const { profile: personal } = usePortfolio();
@@ -11,35 +25,35 @@ const Resume = () => {
   const downloadUrl = resumeUrl.startsWith("/api/files/")
     ? `${resumeUrl}${resumeUrl.includes("?") ? "&" : "?"}download=1`
     : resumeUrl;
-
   return (
-    <SectionWrapper id="resume" className="bg-bg-secondary/35">
-      <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-2xl">
-          <p className="mb-3 text-sm font-medium text-accent">
-            Curriculum Vitae
+    <SectionWrapper id="resume">
+      <Card hover={false} className="p-8 sm:p-12 flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
+        <div className="flex-1 text-center lg:text-left">
+          <h2 className="text-3xl font-bold text-text mb-3">Experience, skills and projects — in one place.</h2>
+          <p className="text-text-secondary mb-6 max-w-xl mx-auto lg:mx-0">
+            My full resume covers my experience at Tata Consultancy Services, technical skills and
+            education in more detail.
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.12] text-text">
-            Experience, skills, and education in one document.
-          </h2>
-          <p className="mt-3.5 text-base text-text-secondary leading-relaxed">
-            A concise overview of my engineering experience, cloud certifications,
-            technical stack, and project work.
-          </p>
-          <p className="mt-4 font-mono text-xs text-text-muted">
-            React.js · Next.js · JavaScript · Node.js · Python · AWS · Docker · CI/CD
-          </p>
+          <div className="flex flex-wrap justify-center lg:justify-start gap-2 mb-8">
+            {HIGHLIGHTS.map((item) => (
+              <span
+                key={item}
+                className="text-xs font-medium px-3 py-1 rounded-full bg-bg-secondary border border-border text-text-secondary"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+          <div className="flex flex-wrap justify-center lg:justify-start gap-4">
+            <Button href={resumeUrl} variant="outline" icon={FileText} size="lg">
+              View Resume
+            </Button>
+            <Button href={downloadUrl} download variant="primary" icon={Download} size="lg">
+              Download Resume
+            </Button>
+          </div>
         </div>
-
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <Button href={resumeUrl} variant="outline" icon={FileText} size="lg">
-            View Resume
-          </Button>
-          <Button href={downloadUrl} download variant="primary" icon={Download} size="lg">
-            Download PDF
-          </Button>
-        </div>
-      </div>
+      </Card>
     </SectionWrapper>
   );
 };

@@ -1,49 +1,50 @@
 "use client";
 
 import * as motion from "motion/react-client";
+import { ArrowRight, ArrowDown } from "lucide-react";
 import { fadeUp, stagger, viewportOnce } from "@/app/lib/motion";
 import { usePortfolio } from "@/app/context/PortfolioContext";
 import SectionHeading from "./SectionHeading";
 import SectionWrapper from "./SectionWrapper";
+import Card from "./Card";
 
 const TechStack = () => {
   const { techEcosystem } = usePortfolio();
-
   return (
-    <SectionWrapper id="tech-ecosystem" className="bg-bg-secondary/35">
+    <SectionWrapper id="tech-ecosystem" className="bg-bg-secondary/40">
       <SectionHeading
-        index="04"
-        eyebrow="Architecture"
-        title="How the stack connects."
-        subtitle="From browser interface and REST APIs through data storage, cloud hosting, and deployment automation."
+        eyebrow="How it fits together"
+        title="Technology Ecosystem"
+        subtitle="A rough map of how the pieces I work with connect, from browser to cloud."
       />
 
       <motion.div
-        variants={stagger(0.05)}
+        variants={stagger(0.08)}
         initial="hidden"
         whileInView="show"
         viewport={viewportOnce}
-        className="overflow-hidden rounded-xl border border-border bg-card grid sm:grid-cols-2 lg:grid-cols-6 divide-y sm:divide-y-0 lg:divide-x divide-border"
+        className="flex flex-col lg:flex-row items-stretch gap-3"
       >
         {techEcosystem.map((layer, index) => (
-          <motion.div
-            key={layer.id || layer.layer}
-            variants={fadeUp}
-            className="flex flex-col justify-between gap-4 p-5 sm:border-b sm:border-border lg:border-b-0"
-          >
-            <div>
-              <p className="font-mono text-[11px] tabular-nums text-text-muted">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <h3 className="mt-1 text-sm font-semibold text-accent">
+          <motion.div key={layer.layer} variants={fadeUp} className="flex items-center gap-3 flex-1">
+            <Card className="p-5 w-full" hover={false}>
+              <p className="text-xs uppercase tracking-wider text-accent font-semibold mb-2">
                 {layer.layer}
-              </h3>
-            </div>
-            <ul className="space-y-1.5 text-sm text-text-secondary">
-              {(layer.items || []).map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+              </p>
+              <div className="flex flex-col gap-1">
+                {layer.items.map((item) => (
+                  <span key={item} className="text-sm text-text-secondary">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </Card>
+            {index < techEcosystem.length - 1 && (
+              <span className="text-text-muted shrink-0" aria-hidden="true">
+                <ArrowRight className="w-4 h-4 hidden lg:block" />
+                <ArrowDown className="w-4 h-4 lg:hidden" />
+              </span>
+            )}
           </motion.div>
         ))}
       </motion.div>

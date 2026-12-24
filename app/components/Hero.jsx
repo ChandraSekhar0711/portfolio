@@ -2,133 +2,106 @@
 
 import * as motion from "motion/react-client";
 import { Github, Linkedin, Code2, ArrowRight, Download } from "lucide-react";
-import { fadeUp, scaleIn, stagger } from "@/app/lib/motion";
+import { fadeUp, fadeIn, scaleIn, stagger } from "@/app/lib/motion";
 import { usePortfolio } from "@/app/context/PortfolioContext";
 import Button from "./Button";
 import HeroCode from "./HeroCode";
+import Tooltip from "./Tooltip";
 
 const Hero = () => {
   const { profile: personal } = usePortfolio();
   const downloadUrl = personal.resumeUrl?.startsWith("/api/files/")
     ? `${personal.resumeUrl}${personal.resumeUrl.includes("?") ? "&" : "?"}download=1`
     : personal.resumeUrl || "/Thogiri_ChandraSekharRao.pdf";
-
   return (
     <section
       id="top"
-      className="relative isolate w-full px-5 sm:px-8 lg:px-12 pt-28 pb-16 sm:pt-36 sm:pb-24"
+      className="relative isolate min-h-screen flex items-center px-[6%] sm:px-[10%] pt-32 pb-20"
     >
-      <div
-        className="architectural-grid pointer-events-none absolute inset-0 -z-10"
-        aria-hidden="true"
-      />
+      <div className="hero-glow absolute inset-0 -z-10" aria-hidden="true" />
 
-      <div className="mx-auto max-w-6xl grid lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-14 items-stretch">
+      <div className="max-w-6xl mx-auto w-full grid lg:grid-cols-[1.1fr_0.9fr] gap-14 items-center">
         <motion.div
-          variants={stagger(0.08)}
+          variants={stagger(0.12)}
           initial="hidden"
           animate="show"
-          className="flex flex-col justify-center gap-6"
+          className="flex flex-col gap-6"
         >
-          <motion.p
+          <motion.div
             variants={fadeUp}
-            className="text-sm font-medium text-text-secondary"
+            className="inline-flex w-max items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-sm text-text-secondary"
           >
-            <span className="text-accent">{personal.availability}</span>
-            {personal.location && (
-              <>
-                <span aria-hidden="true" className="mx-2 text-border-strong">
-                  ·
-                </span>
-                <span>{personal.location}</span>
-              </>
-            )}
-          </motion.p>
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
+            </span>
+            {personal.availability}
+          </motion.div>
 
           <motion.h1
             variants={fadeUp}
-            className="font-display text-[clamp(2.35rem,4.4vw,3.9rem)] font-bold tracking-[-0.035em] leading-[1.06] text-text max-w-[18ch]"
+            className="text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-tight leading-[1.1] text-text"
           >
-            Building scalable, reliable{" "}
-            <span className="text-accent">web software</span> that lasts.
+            Frontend Engineer building scalable, reliable and{" "}
+            <span className="text-gradient">user-focused web experiences.</span>
           </motion.h1>
 
-          <motion.p
-            variants={fadeUp}
-            className="max-w-[54ch] text-base sm:text-lg text-text-secondary leading-relaxed"
-          >
-            {personal.name} is a software engineer with{" "}
-            <span className="tabular-nums text-text font-medium">
-              {personal.yearsExperience}+
-            </span>{" "}
-            years of experience delivering modern web applications and production
-            systems with React.js, Next.js, Node.js, Python, and AWS.
+          <motion.p variants={fadeUp} className="max-w-xl text-text-secondary text-lg leading-relaxed">
+            Software engineer with around {personal.yearsExperience} years of experience building modern
+            web applications and production systems using React.js, JavaScript, Next.js, Node.js, Python
+            and AWS.
           </motion.p>
 
-          <motion.div
-            variants={fadeUp}
-            className="flex flex-wrap items-center gap-3 pt-1"
-          >
+          <motion.div variants={fadeIn} className="flex flex-wrap items-center gap-4 mt-2">
             <Button href="#projects" variant="primary" size="lg" icon={ArrowRight}>
               View Projects
             </Button>
-            <Button
-              href={downloadUrl}
-              download
-              variant="outline"
-              size="lg"
-              icon={Download}
-            >
+            <Button href={downloadUrl} download variant="outline" size="lg" icon={Download}>
               Download Resume
+            </Button>
+            <Button href="#contact" variant="ghost" size="lg">
+              Contact Me
             </Button>
           </motion.div>
 
-          <motion.div
-            variants={fadeUp}
-            className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 border-t border-border max-w-md text-sm text-text-secondary"
-          >
-            {personal.links?.github && (
+          <motion.div variants={fadeIn} className="flex items-center gap-4 mt-2">
+            <Tooltip label="GitHub">
               <a
                 href={personal.links.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-accent"
+                aria-label="GitHub profile"
+                className="w-10 h-10 flex items-center justify-center rounded-full border border-border text-text-secondary hover:text-accent hover:border-accent transition-colors"
               >
-                <Github className="h-4 w-4" aria-hidden="true" />
-                <span>GitHub</span>
+                <Github className="w-4 h-4" aria-hidden="true" />
               </a>
-            )}
-            {personal.links?.linkedin && (
+            </Tooltip>
+            <Tooltip label="LinkedIn">
               <a
                 href={personal.links.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-accent"
+                aria-label="LinkedIn profile"
+                className="w-10 h-10 flex items-center justify-center rounded-full border border-border text-text-secondary hover:text-accent hover:border-accent transition-colors"
               >
-                <Linkedin className="h-4 w-4" aria-hidden="true" />
-                <span>LinkedIn</span>
+                <Linkedin className="w-4 h-4" aria-hidden="true" />
               </a>
-            )}
-            {personal.links?.leetcode && (
+            </Tooltip>
+            <Tooltip label="LeetCode">
               <a
                 href={personal.links.leetcode}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-accent"
+                aria-label="LeetCode profile"
+                className="w-10 h-10 flex items-center justify-center rounded-full border border-border text-text-secondary hover:text-accent hover:border-accent transition-colors"
               >
-                <Code2 className="h-4 w-4" aria-hidden="true" />
-                <span>LeetCode</span>
+                <Code2 className="w-4 h-4" aria-hidden="true" />
               </a>
-            )}
+            </Tooltip>
           </motion.div>
         </motion.div>
 
-        <motion.div
-          variants={scaleIn}
-          initial="hidden"
-          animate="show"
-          className="w-full flex flex-col"
-        >
+        <motion.div variants={scaleIn} initial="hidden" animate="show" className="w-full">
           <HeroCode />
         </motion.div>
       </div>

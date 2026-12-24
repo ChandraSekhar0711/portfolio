@@ -1,35 +1,22 @@
-import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./context/ThemeContext";
 import { AuthProvider } from "./context/AuthContext";
 import { PortfolioProvider } from "./context/PortfolioContext";
-import { personal } from "./lib/data/personal";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-display-sans",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-body-sans",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-code-mono",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-inter",
 });
 
 const SITE_URL = "https://portfolio-chandrasekhar.vercel.app";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Chandra Sekhar Rao | Frontend & Full-Stack Engineer",
+  title: "Chandra Sekhar Rao | Frontend Engineer | React & Next.js",
   description:
-    `Portfolio of Chandra Sekhar Rao, a software engineer with ${personal.yearsExperience}+ years of experience building modern web applications using React.js, JavaScript, Next.js, Node.js, Python and AWS.`,
+    "Portfolio of Chandra Sekhar Rao, a software engineer with around 5 years of experience building modern web applications using React.js, JavaScript, Next.js, Node.js, Python and AWS.",
   alternates: {
     canonical: SITE_URL,
   },
@@ -37,18 +24,18 @@ export const metadata = {
     icon: "/favicon.ico",
   },
   openGraph: {
-    title: "Chandra Sekhar Rao | Frontend & Full-Stack Engineer",
+    title: "Chandra Sekhar Rao | Frontend Engineer | React & Next.js",
     description:
-      `Software engineer with ${personal.yearsExperience}+ years of experience building modern web applications using React.js, JavaScript, Next.js, Node.js, Python and AWS.`,
+      "Software engineer with around 5 years of experience building modern web applications using React.js, JavaScript, Next.js, Node.js, Python and AWS.",
     url: SITE_URL,
     siteName: "Chandra Sekhar Rao — Portfolio",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Chandra Sekhar Rao | Frontend & Full-Stack Engineer",
+    title: "Chandra Sekhar Rao | Frontend Engineer | React & Next.js",
     description:
-      `Software engineer with ${personal.yearsExperience}+ years of experience building modern web applications using React.js, JavaScript, Next.js, Node.js, Python and AWS.`,
+      "Software engineer with around 5 years of experience building modern web applications using React.js, JavaScript, Next.js, Node.js, Python and AWS.",
   },
 };
 
@@ -63,7 +50,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body
-        className={`${plusJakartaSans.variable} ${dmSans.variable} ${jetbrainsMono.variable} font-sans antialiased leading-relaxed overflow-x-hidden`}
+        className={`${inter.variable} font-sans antialiased leading-7 overflow-x-hidden`}
         suppressHydrationWarning
       >
         <ThemeProvider>

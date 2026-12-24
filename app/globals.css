@@ -3,55 +3,52 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --color-bg: #f8f8f7;
-  --color-bg-secondary: #f0f0ed;
+  --color-bg: #fafafa;
+  --color-bg-secondary: #f4f4f5;
   --color-card: #ffffff;
   --color-card-elevated: #ffffff;
-  --color-text: #111110;
-  --color-text-secondary: #4a4a45;
-  --color-text-muted: #6c6c66;
-  --color-border: #e1e1dc;
-  --color-border-strong: #cfcfc8;
-  --color-accent: #1d4ed8;
-  --color-accent-hover: #1e40af;
-  --color-accent-soft: rgb(29 78 216 / 0.08);
+  --color-text: #18181b;
+  --color-text-secondary: #52525b;
+  --color-text-muted: #71717a;
+  --color-border: #e4e4e7;
+  --color-accent: #7c3aed;
+  --color-accent-2: #06b6d4;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
   --color-accent-ink: #ffffff;
-  --color-success: #15803d;
-  --color-warning: #b45309;
-  --color-danger: #b91c1c;
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  --color-border-strong: var(--color-border);
 
-  --shadow-card: 0 1px 3px rgb(17 17 16 / 0.05), 0 12px 32px -18px rgb(17 17 16 / 0.14);
-  --shadow-elevated: 0 2px 6px rgb(17 17 16 / 0.06), 0 24px 48px -20px rgb(17 17 16 / 0.18);
-  --grid-line: rgb(17 17 16 / 0.045);
+  --shadow-card: 0 1px 2px rgb(20 20 25 / 0.04), 0 16px 32px -16px rgb(20 20 25 / 0.14);
+  --shadow-glow: 0 12px 40px -8px rgb(124 58 237 / 0.28);
 }
 
 .dark {
-  --color-bg: #09090b;
-  --color-bg-secondary: #101013;
-  --color-card: #131317;
-  --color-card-elevated: #19191f;
-  --color-text: #f4f4f5;
-  --color-text-secondary: #a8a8b2;
-  --color-text-muted: #7c7c87;
-  --color-border: #25252c;
-  --color-border-strong: #35353e;
-  --color-accent: #2563eb;
-  --color-accent-hover: #3b82f6;
-  --color-accent-soft: rgb(37 99 235 / 0.14);
+  --color-bg: #0a0a0a;
+  --color-bg-secondary: #111111;
+  --color-card: #151515;
+  --color-card-elevated: #1b1b1b;
+  --color-text: #f5f5f5;
+  --color-text-secondary: #a1a1aa;
+  --color-text-muted: #71717a;
+  --color-border: #27272a;
+  --color-accent: #7c3aed;
+  --color-accent-2: #06b6d4;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
   --color-accent-ink: #ffffff;
-  --color-success: #4ade80;
-  --color-warning: #fbbf24;
-  --color-danger: #f87171;
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  --color-border-strong: var(--color-border);
 
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.45), 0 18px 36px -20px rgb(0 0 0 / 0.65);
-  --shadow-elevated: 0 2px 8px rgb(0 0 0 / 0.55), 0 28px 56px -24px rgb(0 0 0 / 0.78);
-  --grid-line: rgb(255 255 255 / 0.035);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 20px 40px -16px rgb(0 0 0 / 0.6);
+  --shadow-glow: 0 12px 50px -6px rgb(124 58 237 / 0.4);
 }
 
 @theme inline {
-  --font-display: var(--font-display-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-body-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-code-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --color-bg: var(--color-bg);
   --color-bg-secondary: var(--color-bg-secondary);
   --color-card: var(--color-card);
@@ -60,16 +57,16 @@
   --color-text-secondary: var(--color-text-secondary);
   --color-text-muted: var(--color-text-muted);
   --color-border: var(--color-border);
-  --color-border-strong: var(--color-border-strong);
   --color-accent: var(--color-accent);
-  --color-accent-hover: var(--color-accent-hover);
-  --color-accent-soft: var(--color-accent-soft);
-  --color-accent-ink: var(--color-accent-ink);
+  --color-accent-2: var(--color-accent-2);
   --color-success: var(--color-success);
   --color-warning: var(--color-warning);
   --color-danger: var(--color-danger);
+  --color-accent-ink: var(--color-accent-ink);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-border-strong: var(--color-border-strong);
   --shadow-card: var(--shadow-card);
-  --shadow-elevated: var(--shadow-elevated);
+  --shadow-glow: var(--shadow-glow);
 }
 
 html {
@@ -79,18 +76,7 @@ html {
 body {
   background-color: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-sans);
-  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    color 200ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.dark body {
-  letter-spacing: 0.008em;
-}
-
-h1, h2, h3, h4 {
-  font-family: var(--font-display);
-  text-wrap: balance;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 ::selection {
@@ -98,41 +84,24 @@ h1, h2, h3, h4 {
   color: var(--color-accent-ink);
 }
 
-.architectural-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 45%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 45%, transparent 100%);
-}
-
-.accent-underline {
-  position: relative;
-}
-
-.accent-underline::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  height: 1.5px;
-  width: 0;
-  background-color: var(--color-accent);
-  transition: width 200ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.accent-underline:hover::after,
-.accent-underline[aria-current="true"]::after {
-  width: 100%;
+.hero-glow {
+  background-image: radial-gradient(
+      55% 55% at 80% 0%,
+      color-mix(in srgb, var(--color-accent) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      45% 45% at 10% 100%,
+      color-mix(in srgb, var(--color-accent-2) 10%, transparent),
+      transparent 70%
+    );
 }
 
 .text-gradient {
-  color: var(--color-accent);
-}
-
-.hero-glow {
-  background-color: var(--color-bg);
+  background: linear-gradient(120deg, var(--color-accent), var(--color-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

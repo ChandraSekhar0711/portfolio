@@ -4,15 +4,16 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { ExternalLink, Github, ImageOff } from "lucide-react";
 import { useState } from "react";
+import Tag from "./Tag";
 
 const spring = {
   type: "spring",
-  stiffness: 320,
-  damping: 30,
-  mass: 0.7,
+  stiffness: 300,
+  damping: 32,
+  mass: 0.75,
 };
 
-function ProjectCard({
+function ProjectStackItem({
   project,
   index,
   currentIndex,
@@ -20,10 +21,7 @@ function ProjectCard({
   onNext,
   onPrevious,
 }) {
-  // Keep up to five cards distributed vertically around the active card:
-  // two above, active in the middle, and two below in linear order.
   const relative = index - currentIndex;
-
   const isActive = relative === 0;
   const isVisible = Math.abs(relative) <= 2;
 
@@ -48,7 +46,7 @@ function ProjectCard({
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
         isActive
           ? "h-[400px] border-accent shadow-[var(--shadow-elevated)] cursor-grab active:cursor-grabbing"
-          : "h-[112px] border-border hover:border-border-strong cursor-pointer",
+          : "h-[112px] border-border shadow-[var(--shadow-card)] hover:border-border-strong cursor-pointer",
         !isVisible ? "pointer-events-none" : "",
       ].join(" ")}
       style={{
@@ -62,7 +60,7 @@ function ProjectCard({
         x: position.x,
         y: position.y,
         scale: position.scale,
-        opacity: isVisible ? (isActive ? 1 : 0.78) : 0,
+        opacity: isVisible ? (isActive ? 1 : 0.82) : 0,
       }}
       transition={spring}
       drag={isActive ? "y" : false}
@@ -77,7 +75,6 @@ function ProjectCard({
                 Math.abs(info.velocity.y) > 500;
 
               if (!shouldSwitch) return;
-
               if (info.offset.y < 0) {
                 onNext();
               } else {
@@ -100,7 +97,7 @@ function ProjectCard({
                 priority={index === 0}
               />
             ) : (
-              <div className="flex h-full flex-col items-center justify-center gap-1.5 text-text-muted">
+              <div className="flex h-full flex-col items-center justify-center gap-1.5 text-text-secondary">
                 <ImageOff className="h-6 w-6" aria-hidden="true" />
                 <span className="text-xs">No preview available</span>
               </div>
@@ -108,16 +105,16 @@ function ProjectCard({
           </div>
 
           <div className="mt-4 flex items-baseline justify-between gap-3">
-            <p className="font-mono text-xs text-accent tabular-nums">
+            <p className="font-mono text-[11px] font-medium text-accent tabular-nums">
               {project.status || "Project"}
             </p>
-            <span className="font-mono text-xs font-medium text-text-muted tabular-nums">
+            <span className="font-mono text-xs font-medium text-text-secondary tabular-nums">
               {String(index + 1).padStart(2, "0")}
             </span>
           </div>
 
           <div className="mt-1 min-w-0 shrink-0">
-            <h3 className="font-display text-xl font-semibold tracking-tight text-text">
+            <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-text">
               {project.title}
             </h3>
             <p className="mt-1 text-xs leading-5 text-text-secondary line-clamp-2">
@@ -126,7 +123,7 @@ function ProjectCard({
           </div>
 
           {project.stack?.length > 0 && (
-            <p className="mt-auto pt-3 border-t border-border font-mono text-[11px] text-text-muted truncate">
+            <p className="mt-auto pt-3 border-t border-border font-mono text-[11px] text-text-secondary truncate">
               {project.stack.slice(0, 5).join(" · ")}
             </p>
           )}
@@ -143,12 +140,12 @@ function ProjectCard({
                 className="object-cover"
               />
             ) : (
-              <ImageOff className="h-4 w-4 text-text-muted" aria-hidden="true" />
+              <ImageOff className="h-4 w-4 text-text-secondary" aria-hidden="true" />
             )}
           </div>
 
           <div className="min-w-0 flex-1">
-            <p className="font-mono text-[11px] text-text-muted tabular-nums">
+            <p className="font-mono text-[11px] text-text-secondary tabular-nums">
               {String(index + 1).padStart(2, "0")}
             </p>
             <h3 className="mt-0.5 truncate font-display text-sm font-semibold text-text">
@@ -157,7 +154,7 @@ function ProjectCard({
           </div>
 
           {project.status && (
-            <span className="hidden xl:inline shrink-0 font-mono text-[11px] text-text-muted">
+            <span className="hidden xl:inline shrink-0 font-mono text-[11px] text-text-secondary">
               {project.status}
             </span>
           )}
@@ -170,20 +167,20 @@ function ProjectCard({
 function ProjectDetails({ project, index, total }) {
   return (
     <motion.div
-      key={project.slug}
+      key={project.slug || project.id}
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       className="h-full min-h-0 overflow-y-auto pr-1 [scrollbar-width:thin] overscroll-contain"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           {project.status && (
-            <p className="mb-1.5 font-mono text-xs text-accent tabular-nums">
+            <p className="mb-1.5 font-mono text-[11px] font-medium text-accent tabular-nums">
               {project.status}
             </p>
           )}
-          <h3 className="font-display text-2xl font-semibold tracking-tight text-text">
+          <h3 className="font-display text-2xl font-semibold tracking-[-0.025em] text-text">
             {project.title}
           </h3>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-text-secondary">
@@ -191,44 +188,48 @@ function ProjectDetails({ project, index, total }) {
           </p>
         </div>
 
-        <span className="shrink-0 font-mono text-xs text-text-muted tabular-nums pt-1">
+        <span className="shrink-0 font-mono text-xs text-text-secondary tabular-nums pt-1">
           {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
         </span>
       </div>
 
-      <div className="mt-5 flex shrink-0 flex-wrap gap-2.5">
-        {project.github && (
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-ink transition-colors hover:bg-accent-hover whitespace-nowrap"
-          >
-            <Github className="h-4 w-4" aria-hidden="true" />
-            Code
-          </a>
-        )}
+      {(project.demo || project.github) && (
+        <div className="mt-5 flex shrink-0 flex-wrap gap-2.5">
+          {project.demo && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-ink transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.985] whitespace-nowrap"
+            >
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              Live Demo
+            </a>
+          )}
 
-        {project.demo && (
-          <a
-            href={project.demo}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-border-strong bg-transparent px-4 py-2 text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent whitespace-nowrap"
-          >
-            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            Live Demo
-          </a>
-        )}
-      </div>
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-border-strong bg-card px-4 py-2 text-sm font-medium text-text transition-colors hover:border-text/30 hover:bg-bg-secondary whitespace-nowrap"
+            >
+              <Github className="h-4 w-4" aria-hidden="true" />
+              Source Code
+            </a>
+          )}
+        </div>
+      )}
 
       <div className="my-5 border-t border-border" />
 
       <div className="space-y-5">
         {(project.overview || project.description) && (
           <section>
-            <h4 className="mb-1.5 text-sm font-medium text-text">Overview</h4>
-            <p className="text-sm leading-relaxed text-text-secondary">
+            <h4 className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-text-secondary">
+              Overview
+            </h4>
+            <p className="text-sm leading-[1.68] text-text-secondary">
               {project.overview || project.description}
             </p>
           </section>
@@ -236,14 +237,19 @@ function ProjectDetails({ project, index, total }) {
 
         {project.features?.length > 0 && (
           <section>
-            <h4 className="mb-2 text-sm font-medium text-text">Key features</h4>
+            <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.12em] text-text-secondary">
+              Key Features
+            </h4>
             <ul className="space-y-1.5">
               {project.features.map((feature) => (
                 <li
                   key={feature}
                   className="flex gap-2.5 text-sm leading-relaxed text-text-secondary"
                 >
-                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                  <span
+                    className="mt-[0.65em] h-1 w-1 shrink-0 rounded-full bg-accent"
+                    aria-hidden="true"
+                  />
                   <span>{feature}</span>
                 </li>
               ))}
@@ -253,31 +259,50 @@ function ProjectDetails({ project, index, total }) {
 
         {project.problem && (
           <section>
-            <h4 className="mb-1.5 text-sm font-medium text-text">Problem</h4>
-            <p className="text-sm leading-relaxed text-text-secondary">{project.problem}</p>
+            <h4 className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-text-secondary">
+              Problem
+            </h4>
+            <p className="text-sm leading-[1.68] text-text-secondary">
+              {project.problem}
+            </p>
           </section>
         )}
 
         {project.solution && (
           <section>
-            <h4 className="mb-1.5 text-sm font-medium text-text">Solution</h4>
-            <p className="text-sm leading-relaxed text-text-secondary">{project.solution}</p>
+            <h4 className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-text-secondary">
+              Solution
+            </h4>
+            <p className="text-sm leading-[1.68] text-text-secondary">
+              {project.solution}
+            </p>
           </section>
         )}
       </div>
 
       <div className="mt-6 grid gap-5 border-t border-border pt-5 sm:grid-cols-2">
-        <div>
-          <h4 className="mb-1.5 text-xs font-medium text-text-muted">Tech stack</h4>
-          <p className="font-mono text-xs leading-relaxed text-text-secondary">
-            {project.stack?.join(" · ")}
-          </p>
-        </div>
+        {project.stack?.length > 0 && (
+          <div>
+            <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.12em] text-text-secondary">
+              Tech Stack
+            </h4>
+            <div className="flex flex-wrap gap-1.5">
+              {project.stack.map((tech) => (
+                <Tag key={tech} className="text-[10.5px] px-2 py-0.5">
+                  {tech}
+                </Tag>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div>
-          <h4 className="mb-1.5 text-xs font-medium text-text-muted">My contribution</h4>
+          <h4 className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-text-secondary">
+            Contribution
+          </h4>
           <p className="text-sm leading-relaxed text-text-secondary">
-            {project.contribution || "Designed and developed the project end to end."}
+            {project.contribution ||
+              "Designed and developed the project end to end."}
           </p>
         </div>
       </div>
@@ -290,23 +315,24 @@ export default function ProjectShowcase({ projects }) {
 
   if (!projects?.length) return null;
 
-  const activeProject = projects[activeIndex];
+  const safeIndex = Math.min(activeIndex, projects.length - 1);
+  const activeProject = projects[safeIndex];
 
   const showNext = () => {
     setActiveIndex((current) => (current + 1) % projects.length);
   };
 
   return (
-    <div className="hidden lg:block pt-8">
-      <div className="grid h-[640px] grid-cols-[minmax(0,1.05fr)_minmax(400px,0.95fr)] gap-8">
+    <div className="hidden lg:block pt-4">
+      <div className="grid h-[640px] grid-cols-[minmax(0,1.02fr)_minmax(420px,0.98fr)] gap-8">
         <div className="relative h-[640px] min-h-0">
           <div className="relative h-[600px] w-full overflow-visible">
             {projects.map((project, index) => (
-              <ProjectCard
-                key={project.slug}
+              <ProjectStackItem
+                key={project.slug || project.id}
                 project={project}
                 index={index}
-                currentIndex={activeIndex}
+                currentIndex={safeIndex}
                 onSelect={setActiveIndex}
                 onNext={showNext}
                 onPrevious={() =>
@@ -319,17 +345,19 @@ export default function ProjectShowcase({ projects }) {
             ))}
           </div>
 
-          <p className="mt-2 text-center font-mono text-xs text-text-muted">
-            Drag active card or click any entry
+          <p className="mt-2 text-center font-mono text-xs text-text-secondary">
+            {projects.length > 1
+              ? "Drag active card or click any entry"
+              : "Selected project preview"}
           </p>
         </div>
 
-        <div className="h-[640px] min-h-0 overflow-hidden rounded-xl border border-border bg-card p-7 sm:p-8">
+        <div className="h-[640px] min-h-0 overflow-hidden rounded-xl border border-border bg-card p-7 shadow-[var(--shadow-card)] sm:p-8">
           <AnimatePresence mode="wait">
             <ProjectDetails
-              key={activeProject.slug}
+              key={activeProject.slug || activeProject.id}
               project={activeProject}
-              index={activeIndex}
+              index={safeIndex}
               total={projects.length}
             />
           </AnimatePresence>

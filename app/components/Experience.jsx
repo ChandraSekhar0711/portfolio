@@ -1,83 +1,81 @@
 "use client";
 
 import * as motion from "motion/react-client";
+import { Briefcase, MapPin, Calendar } from "lucide-react";
 import { fadeUp, stagger, viewportOnce } from "@/app/lib/motion";
 import { usePortfolio } from "@/app/context/PortfolioContext";
 import SectionHeading from "./SectionHeading";
 import SectionWrapper from "./SectionWrapper";
+import Card from "./Card";
 
 const Experience = () => {
   const { experience } = usePortfolio();
-
   return (
-    <SectionWrapper id="experience" className="bg-bg-secondary/35">
+    <SectionWrapper id="experience" className="bg-bg-secondary/40">
       <SectionHeading
-        index="02"
-        eyebrow="Experience"
-        title="Career timeline and production ownership."
-        subtitle="Where I have built software, supported releases, and owned reliability."
+        eyebrow="Career"
+        title="Experience"
+        subtitle="Where I've worked and what I've built."
       />
 
-      <motion.div
-        variants={stagger(0.1)}
-        initial="hidden"
-        whileInView="show"
-        viewport={viewportOnce}
-        className="divide-y divide-border border-y border-border"
-      >
-        {experience.map((job, idx) => (
-          <motion.article
-            key={job.id || job.company || idx}
-            variants={fadeUp}
-            className="grid gap-6 py-10 lg:grid-cols-[240px_1fr] lg:gap-12"
-          >
-            <div className="space-y-1.5">
-              <p className="font-mono text-xs font-medium tabular-nums text-text">
-                {job.duration}
-              </p>
-              <p className="text-sm text-text-muted">
-                {[job.location, job.type].filter(Boolean).join(" · ")}
-              </p>
-              {job.durationShort && (
-                <p className="text-xs font-medium text-accent tabular-nums">
-                  {job.durationShort}
-                </p>
-              )}
-            </div>
+      <div className="relative max-w-3xl mx-auto">
+        <div className="absolute left-[19px] top-2 bottom-2 w-px bg-border hidden sm:block" aria-hidden="true" />
 
-            <div className="min-w-0">
-              <div className="mb-5">
-                <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-text">
-                  {job.role}
-                </h3>
-                <p className="mt-1 text-base font-medium text-accent">
-                  {job.company}
-                </p>
-              </div>
+        <motion.ul
+          variants={stagger(0.15)}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
+          className="flex flex-col gap-8"
+        >
+          {experience.map((job) => (
+            <motion.li key={job.company} variants={fadeUp} className="relative sm:pl-14">
+              <span className="absolute left-0 top-2 hidden sm:flex w-10 h-10 rounded-full bg-accent/10 border border-accent/30 items-center justify-center">
+                <Briefcase className="w-4 h-4 text-accent" aria-hidden="true" />
+              </span>
 
-              {Array.isArray(job.bullets) && job.bullets.length > 0 && (
-                <ul className="space-y-2.5 text-sm sm:text-[15px] text-text-secondary leading-relaxed max-w-[70ch]">
+              <Card className="p-6 sm:p-7">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
+                  <div>
+                    <h3 className="text-lg font-semibold text-text">{job.role}</h3>
+                    <p className="text-accent font-medium">{job.company}</p>
+                  </div>
+                  <div className="flex flex-col sm:items-end gap-1 text-sm text-text-muted shrink-0">
+                    <span className="flex items-center gap-1.5">
+                      <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+                      {job.duration}
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                      {job.location} · {job.type}
+                    </span>
+                  </div>
+                </div>
+
+                <ul className="flex flex-col gap-2.5 mb-5">
                   {job.bullets.map((bullet) => (
-                    <li key={bullet} className="flex gap-3">
-                      <span
-                        aria-hidden="true"
-                        className="mt-[0.62em] h-1 w-1 shrink-0 rounded-full bg-text-muted"
-                      />
+                    <li key={bullet} className="text-sm text-text-secondary leading-relaxed flex gap-2.5">
+                      <span className="text-accent mt-1.5">▪</span>
                       <span>{bullet}</span>
                     </li>
                   ))}
                 </ul>
-              )}
 
-              {Array.isArray(job.stack) && job.stack.length > 0 && (
-                <p className="mt-6 pt-4 border-t border-border text-xs font-mono text-text-muted leading-relaxed">
-                  {job.stack.join(" · ")}
-                </p>
-              )}
-            </div>
-          </motion.article>
-        ))}
-      </motion.div>
+                <div className="flex flex-wrap gap-2">
+                  {job.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="text-xs font-medium px-3 py-1 rounded-full bg-bg-secondary border border-border text-text-secondary"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </Card>
+            </motion.li>
+          ))}
+        </motion.ul>
+      </div>
     </SectionWrapper>
   );
 };

@@ -356,7 +356,7 @@ export default function AdminDashboardClient() {
       <header className="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6 sm:px-8">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-accent-soft text-accent">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
@@ -526,7 +526,7 @@ export default function AdminDashboardClient() {
             <Card hover={false} className="p-5 sm:p-6">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-accent-soft text-accent font-display font-semibold text-base">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent font-display font-bold text-base">
                     {(user?.email || "A").charAt(0).toUpperCase()}
                   </span>
                   <div className="min-w-0">
@@ -558,11 +558,11 @@ export default function AdminDashboardClient() {
                   key={id}
                   type="button"
                   onClick={() => setActiveTab(id)}
-                  className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-xl"
+                  className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-2xl"
                 >
                   <Card hover={true} className="h-full p-5">
                     <div className="flex items-start justify-between gap-3">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-accent-soft text-accent">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <span className="font-mono text-xs text-text-muted tabular-nums">

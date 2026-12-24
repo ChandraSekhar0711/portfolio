@@ -179,7 +179,7 @@ export default function AdminLoginForm() {
       <div className="mx-auto flex w-full max-w-md flex-1 items-center justify-center py-10">
         <Card hover={false} className="w-full p-6 sm:p-8 shadow-[var(--shadow-elevated)]">
           <div className="mb-6 flex items-center gap-3.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-accent-soft text-accent">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
@@ -252,7 +252,7 @@ export default function AdminLoginForm() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full rounded-lg border border-border bg-bg py-2.5 pl-10 pr-3.5 text-sm text-text placeholder:text-text-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                    className="w-full rounded-xl border border-border bg-bg py-2.5 pl-10 pr-3.5 text-sm text-text placeholder:text-text-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
                   />
                 </div>
                 <p className="mt-2 text-xs text-text-muted">
@@ -305,7 +305,7 @@ export default function AdminLoginForm() {
                       setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))
                     }
                     placeholder="000000"
-                    className="w-full rounded-lg border border-border bg-bg py-2.5 pl-10 pr-3.5 text-center font-mono text-xl font-semibold tracking-[0.45em] text-text placeholder:text-text-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 tabular-nums"
+                    className="w-full rounded-xl border border-border bg-bg py-2.5 pl-10 pr-3.5 text-center font-mono text-xl font-semibold tracking-[0.45em] text-text placeholder:text-text-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 tabular-nums"
                   />
                 </div>
                 <p className="mt-2 text-xs text-text-muted">
