@@ -1,30 +1,13 @@
-const SURFACES = {
-  default: "bg-card border-border",
-  secondary: "bg-bg-secondary border-border",
-  flat: "bg-transparent border-border",
-};
-
-const Card = ({
-  children,
-  className = "",
-  hover = true,
-  surface = "default",
-  ...props
-}) => {
-  const surfaceClasses = SURFACES[surface] || SURFACES.default;
-  const shadowClasses =
-    surface === "default" ? "shadow-[var(--shadow-card)]" : "";
-  const hoverClasses = hover
-    ? "transition-[border-color,box-shadow,background-color] duration-200 ease-[var(--ease-editorial)] hover:border-border-strong hover:shadow-[var(--shadow-elevated)]"
-    : "";
-
+const Card = ({ as: Tag = "div", hover = true, className = "", children, ...props }) => {
   return (
-    <div
-      className={`rounded-xl border ${surfaceClasses} ${shadowClasses} ${hoverClasses} ${className}`}
+    <Tag
+      className={`bg-card border border-border rounded-2xl shadow-card ${
+        hover ? "transition-all duration-300 hover:border-accent/40 hover:shadow-glow" : ""
+      } ${className}`}
       {...props}
     >
       {children}
-    </div>
+    </Tag>
   );
 };
 

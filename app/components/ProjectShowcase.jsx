@@ -4,7 +4,6 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { ExternalLink, Github, ImageOff } from "lucide-react";
 import { useState } from "react";
-import Tag from "./Tag";
 
 const spring = {
   type: "spring",
@@ -288,9 +287,12 @@ function ProjectDetails({ project, index, total }) {
             </h4>
             <div className="flex flex-wrap gap-1.5">
               {project.stack.map((tech) => (
-                <Tag key={tech} className="text-[10.5px] px-2 py-0.5">
+                <span
+                  key={tech}
+                  className="text-xs font-medium px-2.5 py-1 rounded-full bg-bg-secondary border border-border text-text-secondary"
+                >
                   {tech}
-                </Tag>
+                </span>
               ))}
             </div>
           </div>

@@ -1,8 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { Github, ExternalLink, ArrowUpRight, ImageOff } from "lucide-react";
-import Tag from "./Tag";
+import {
+  Github,
+  ExternalLink,
+  ArrowUpRight,
+  UtensilsCrossed,
+} from "lucide-react";
+import { motion } from "motion/react";
 
 const ProjectCard = ({ project, onOpen }) => {
   const handleKeyDown = (event) => {
@@ -13,93 +18,80 @@ const ProjectCard = ({ project, onOpen }) => {
   };
 
   return (
-    <div
+    <motion.div
+      whileHover={{ y: -6 }}
       role="button"
       tabIndex={0}
       aria-haspopup="dialog"
       onClick={() => onOpen(project)}
       onKeyDown={handleKeyDown}
-      className="group relative flex flex-col rounded-xl border border-border bg-card overflow-hidden cursor-pointer transition-[border-color,box-shadow] duration-200 ease-[var(--ease-editorial)] hover:border-border-strong hover:shadow-[var(--shadow-elevated)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+      className="group relative rounded-2xl border border-border bg-card shadow-card overflow-hidden cursor-pointer transition-shadow duration-300 hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
-      <div className="relative aspect-video bg-bg-secondary border-b border-border flex items-center justify-center overflow-hidden">
+      <div className="relative aspect-video bg-bg-secondary flex items-center justify-center overflow-hidden">
         {project.images?.[0] ? (
-          <Image
-            src={project.images[0]}
-            alt={project.title}
-            fill
-            sizes="(min-width: 768px) 50vw, 95vw"
-            className="object-cover transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:scale-[1.02]"
-          />
+          <Image src={project.images[0]} alt="" fill className="object-cover" />
         ) : (
-          <div className="flex flex-col items-center gap-1.5 text-text-secondary">
-            <ImageOff className="w-6 h-6" aria-hidden="true" />
-            <span className="text-xs">No preview</span>
-          </div>
+          <UtensilsCrossed
+            className="w-10 h-10 text-accent/40"
+            aria-hidden="true"
+          />
         )}
+        <span className="absolute top-3 right-3 text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-bg/90 backdrop-blur border border-border text-text-secondary">
+          {project.status}
+        </span>
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            {project.status && (
-              <p className="font-mono text-[11px] font-medium text-accent tabular-nums mb-1">
-                {project.status}
-              </p>
-            )}
-            <h3 className="font-display text-lg font-semibold tracking-[-0.015em] text-text leading-snug">
-              {project.title}
-            </h3>
-          </div>
+      <div className="p-5">
+        <div className="flex items-start justify-between gap-2 mb-1.5">
+          <h3 className="font-semibold text-text">{project.title}</h3>
           <ArrowUpRight
-            className="w-4 h-4 mt-1 text-text-secondary shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+            className="w-4 h-4 text-text-muted shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             aria-hidden="true"
           />
         </div>
-
-        <p className="text-sm text-text-secondary line-clamp-2 leading-relaxed">
+        <p className="text-sm text-text-secondary line-clamp-2 mb-4">
           {project.tagline}
         </p>
 
-        {project.stack?.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 pt-0.5">
-            {project.stack.slice(0, 4).map((tech) => (
-              <Tag key={tech} className="text-[10.5px] px-2 py-0.5">
-                {tech}
-              </Tag>
-            ))}
-          </div>
-        )}
+        <div className="flex flex-wrap gap-1.5 mb-4">
+          {project.stack.slice(0, 4).map((tech) => (
+            <span
+              key={tech}
+              className="text-xs px-2.5 py-1 rounded-full bg-bg-secondary border border-border text-text-secondary"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
 
-        {(project.github || project.demo) && (
-          <div className="mt-auto flex items-center gap-5 pt-3 border-t border-border">
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-accent transition-colors"
-              >
-                <Github className="w-3.5 h-3.5" aria-hidden="true" />
-                Code
-              </a>
-            )}
-            {project.demo && (
-              <a
-                href={project.demo}
-                target="_blank"
-                rel="noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-accent transition-colors"
-              >
-                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                Live
-              </a>
-            )}
-          </div>
-        )}
+        <div className="flex items-center gap-4">
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1.5 text-sm text-text-secondary hover:text-accent transition-colors"
+            >
+              <Github className="w-4 h-4" aria-hidden="true" />
+              Code
+            </a>
+          )}
+          {project.demo && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1.5 text-sm text-text-secondary hover:text-accent transition-colors"
+            >
+              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+              Live
+            </a>
+          )}
+        </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

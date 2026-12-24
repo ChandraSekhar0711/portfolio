@@ -15,7 +15,7 @@ const ImageCarousel = ({ images, alt }) => {
 
   return (
     <div
-      className="relative aspect-video bg-bg-secondary border-b border-border overflow-hidden group/carousel"
+      className="relative aspect-video bg-bg-secondary overflow-hidden group/carousel"
       role="group"
       aria-roledescription="carousel"
       aria-label="Project screenshots"
@@ -31,16 +31,10 @@ const ImageCarousel = ({ images, alt }) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.2 }}
           className="absolute inset-0"
         >
-          <Image
-            src={images[index]}
-            alt={alt}
-            fill
-            sizes="(min-width: 768px) 672px, 95vw"
-            className="object-cover"
-          />
+          <Image src={images[index]} alt={alt} fill className="object-cover" />
         </motion.div>
       </AnimatePresence>
 
@@ -51,12 +45,11 @@ const ImageCarousel = ({ images, alt }) => {
             className="absolute left-3 top-1/2 -translate-y-1/2 opacity-0 group-hover/carousel:opacity-100 focus-within:opacity-100 transition-opacity"
           >
             <button
-              type="button"
               onClick={() => goTo(index - 1)}
               aria-label="Previous image"
-              className="w-9 h-9 flex items-center justify-center rounded-lg bg-card/95 border border-border-strong text-text hover:text-accent hover:border-accent transition-colors"
+              className="w-9 h-9 flex items-center justify-center rounded-full bg-bg/80 backdrop-blur border border-border text-text hover:text-accent transition-colors"
             >
-              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
             </button>
           </Tooltip>
           <Tooltip
@@ -64,27 +57,23 @@ const ImageCarousel = ({ images, alt }) => {
             className="absolute right-3 top-1/2 -translate-y-1/2 opacity-0 group-hover/carousel:opacity-100 focus-within:opacity-100 transition-opacity"
           >
             <button
-              type="button"
               onClick={() => goTo(index + 1)}
               aria-label="Next image"
-              className="w-9 h-9 flex items-center justify-center rounded-lg bg-card/95 border border-border-strong text-text hover:text-accent hover:border-accent transition-colors"
+              className="w-9 h-9 flex items-center justify-center rounded-full bg-bg/80 backdrop-blur border border-border text-text hover:text-accent transition-colors"
             >
-              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              <ChevronRight className="w-5 h-5" aria-hidden="true" />
             </button>
           </Tooltip>
 
           <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5">
             {images.map((src, i) => (
               <button
-                type="button"
                 key={src}
                 onClick={() => setIndex(i)}
                 aria-label={`Go to image ${i + 1} of ${images.length}`}
                 aria-current={i === index}
-                className={`h-1 rounded-sm transition-all ${
-                  i === index
-                    ? "w-6 bg-accent"
-                    : "w-2 bg-card/90 border border-border-strong"
+                className={`h-1.5 rounded-full transition-all ${
+                  i === index ? "w-5 bg-accent" : "w-1.5 bg-bg/70 border border-border"
                 }`}
               />
             ))}

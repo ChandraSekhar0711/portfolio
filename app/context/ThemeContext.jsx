@@ -1,72 +1,29 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 const ThemeContext = createContext(null);
 
-function readInitialPreference() {
-  try {
-    const stored = window.localStorage.getItem("theme");
-    if (stored === "dark") return true;
-    if (stored === "light") return false;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
-  } catch {
-    return false;
-  }
-}
-
 export function ThemeProvider({ children }) {
-  // Default to light theme during SSR to match the editorial default direction.
-  const [isDarkMode, setIsDarkMode] = useState(false);
-  const hydratedRef = useRef(false);
+  const [isDarkMode, setIsDarkMode] = useState(true);
 
-  // Sync client state with the anti-FOUC script / stored preference on mount.
   useEffect(() => {
-    const initialDark =
-      document.documentElement.classList.contains("dark") ||
-      readInitialPreference();
-    setIsDarkMode(initialDark);
-    document.documentElement.classList.toggle("dark", initialDark);
-    hydratedRef.current = true;
-
-    // Follow OS theme changes when the user has not chosen an explicit preference.
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleMediaChange = (event) => {
-      try {
-        const stored = window.localStorage.getItem("theme");
-        if (stored !== "dark" && stored !== "light") {
-          setIsDarkMode(event.matches);
-          document.documentElement.classList.toggle("dark", event.matches);
-        }
-      } catch {
-        setIsDarkMode(event.matches);
-        document.documentElement.classList.toggle("dark", event.matches);
-      }
-    };
-
-    media.addEventListener("change", handleMediaChange);
-    return () => media.removeEventListener("change", handleMediaChange);
+    const isDark =
+      localStorage.theme === "dark" ||
+      (localStorage.theme !== "light" &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches);
+    setIsDarkMode(isDark);
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    setIsDarkMode((prev) => {
-      const next = !prev;
-      document.documentElement.classList.toggle("dark", next);
-      if (hydratedRef.current) {
-        try {
-          window.localStorage.setItem("theme", next ? "dark" : "light");
-        } catch {
-          // Ignore storage quota or privacy-mode errors.
-        }
-      }
-      return next;
-    });
-  }, []);
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", isDarkMode);
+    localStorage.theme = isDarkMode ? "dark" : "light";
+  }, [isDarkMode]);
 
-  const theme = isDarkMode ? "dark" : "light";
+  const toggleTheme = () => setIsDarkMode((prev) => !prev);
 
   return (
-    <ThemeContext.Provider value={{ isDarkMode, theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ isDarkMode, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

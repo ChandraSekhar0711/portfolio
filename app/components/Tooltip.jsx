@@ -11,9 +11,7 @@ const Tooltip = ({ label, position = "bottom", className = "", children }) => {
       {children}
       <span
         role="tooltip"
-        className={`pointer-events-none absolute ${
-          POSITION_CLASSES[position] || POSITION_CLASSES.bottom
-        } z-20 whitespace-nowrap rounded-md border border-border-strong/20 bg-text px-2.5 py-1 text-[11px] font-medium tracking-[0.01em] text-bg shadow-[var(--shadow-card)] opacity-0 scale-95 transition-[opacity,transform] duration-150 ease-[var(--ease-editorial)] group-hover/tooltip:opacity-100 group-hover/tooltip:scale-100 group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:scale-100`}
+        className={`pointer-events-none absolute ${POSITION_CLASSES[position]} z-20 whitespace-nowrap rounded-md bg-text text-bg text-xs font-medium px-2.5 py-1.5 opacity-0 scale-95 transition-all duration-150 group-hover/tooltip:opacity-100 group-hover/tooltip:scale-100 group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:scale-100`}
       >
         {label}
       </span>

@@ -5,8 +5,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { X, Github, ExternalLink } from "lucide-react";
 import { modalBackdrop, modalPanel } from "@/app/lib/motion";
 import Button from "./Button";
+import Tooltip from "./Tooltip";
 import ImageCarousel from "./ImageCarousel";
-import Tag from "./Tag";
 
 const SECTIONS = [
   { key: "overview", label: "Overview" },
@@ -22,7 +22,6 @@ const ProjectModal = ({ project, onClose }) => {
     if (!project) return undefined;
 
     previousFocus.current = document.activeElement;
-    const scrollY = window.scrollY;
     document.body.style.overflow = "hidden";
     panelRef.current?.focus();
 
@@ -52,10 +51,7 @@ const ProjectModal = ({ project, onClose }) => {
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
-      previousFocus.current?.focus?.({ preventScroll: true });
-      window.requestAnimationFrame(() => {
-        window.scrollTo({ top: scrollY, behavior: "instant" });
-      });
+      previousFocus.current?.focus?.();
     };
   }, [project, onClose]);
 
@@ -68,7 +64,7 @@ const ProjectModal = ({ project, onClose }) => {
           initial="hidden"
           animate="show"
           exit="exit"
-          className="fixed inset-0 z-[60] bg-black/55 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
           onClick={onClose}
         >
           <motion.div
@@ -83,96 +79,67 @@ const ProjectModal = ({ project, onClose }) => {
             aria-modal="true"
             aria-labelledby="project-modal-title"
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-xl bg-card border border-border-strong shadow-[var(--shadow-elevated)] focus:outline-none"
+            className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl bg-card border border-border shadow-glow"
           >
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close project details"
-              className="absolute right-4 top-4 z-10 w-9 h-9 flex items-center justify-center rounded-lg bg-card/95 border border-border-strong text-text hover:text-accent hover:border-accent transition-colors"
-            >
-              <X className="w-4 h-4" aria-hidden="true" />
-            </button>
+            <Tooltip label="Close" position="bottom" className="absolute right-4 top-4 z-10">
+              <button
+                onClick={onClose}
+                aria-label="Close project details"
+                className="w-9 h-9 flex items-center justify-center rounded-full bg-bg-secondary text-text-secondary hover:text-accent transition-colors"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </Tooltip>
 
             {project.images?.length > 0 && (
               <ImageCarousel
-                key={project.slug || project.id}
+                key={project.slug}
                 images={project.images}
                 alt={`${project.title} screenshot`}
               />
             )}
 
             <div className="p-6 sm:p-8">
-              {project.status && (
-                <p className="font-mono text-[11px] font-medium text-accent mb-1.5 tabular-nums">
-                  {project.status}
-                </p>
-              )}
-              <h2
-                id="project-modal-title"
-                className="font-display text-2xl font-semibold tracking-[-0.025em] text-text mb-1.5"
-              >
+              <h2 id="project-modal-title" className="text-2xl font-bold text-text mb-1">
                 {project.title}
               </h2>
-              <p className="text-sm text-text-secondary mb-5 leading-relaxed">
-                {project.tagline}
-              </p>
+              <p className="text-text-secondary mb-5">{project.tagline}</p>
 
-              {(project.demo || project.github) && (
-                <div className="flex flex-wrap gap-3 mb-6">
-                  {project.demo && (
-                    <Button
-                      href={project.demo}
-                      variant="primary"
-                      icon={ExternalLink}
-                      size="md"
-                    >
-                      Live Demo
-                    </Button>
-                  )}
-                  {project.github && (
-                    <Button
-                      href={project.github}
-                      variant="outline"
-                      icon={Github}
-                      size="md"
-                    >
-                      Source Code
-                    </Button>
-                  )}
-                </div>
-              )}
+              <div className="flex flex-wrap gap-3 mb-6">
+                {project.demo && (
+                  <Button href={project.demo} variant="primary" icon={ExternalLink} size="md">
+                    Live Demo
+                  </Button>
+                )}
+                {project.github && (
+                  <Button href={project.github} variant="outline" icon={Github} size="md">
+                    GitHub
+                  </Button>
+                )}
+              </div>
 
-              <div className="flex flex-col gap-5 border-t border-border pt-5">
+              <div className="flex flex-col gap-5">
                 {SECTIONS.map(
                   (section) =>
                     project[section.key] && (
                       <div key={section.key}>
-                        <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-text-secondary mb-1.5">
+                        <h3 className="text-sm font-semibold uppercase tracking-wider text-accent mb-1.5">
                           {section.label}
                         </h3>
-                        <p className="text-text-secondary text-sm leading-[1.68]">
-                          {project[section.key]}
-                        </p>
+                        <p className="text-text-secondary text-sm leading-relaxed">{project[section.key]}</p>
                       </div>
                     )
                 )}
 
                 {project.features?.length > 0 && (
                   <div>
-                    <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-text-secondary mb-2">
+                    <h3 className="text-sm font-semibold uppercase tracking-wider text-accent mb-2">
                       Key Features
                     </h3>
                     <ul className="flex flex-col gap-1.5">
                       {project.features.map((feature) => (
-                        <li
-                          key={feature}
-                          className="text-sm text-text-secondary flex gap-2.5 leading-relaxed"
-                        >
-                          <span
-                            className="mt-[0.65em] h-1 w-1 shrink-0 rounded-full bg-accent"
-                            aria-hidden="true"
-                          />
+                        <li key={feature} className="text-sm text-text-secondary flex gap-2">
+                          <span className="text-accent mt-1">▪</span>
                           <span>{feature}</span>
                         </li>
                       ))}
@@ -180,31 +147,37 @@ const ProjectModal = ({ project, onClose }) => {
                   </div>
                 )}
 
-                {project.stack?.length > 0 && (
-                  <div className="border-t border-border pt-4">
-                    <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-text-secondary mb-2.5">
-                      Tech Stack
+                <div>
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-accent mb-2">
+                    Tech Stack
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {project.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="text-xs font-medium px-3 py-1 rounded-full bg-bg-secondary border border-border text-text-secondary"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {project.contribution && (
+                  <div>
+                    <h3 className="text-sm font-semibold uppercase tracking-wider text-accent mb-1.5">
+                      My Contribution
                     </h3>
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.stack.map((tech) => (
-                        <Tag key={tech} className="text-[10.5px] px-2 py-0.5">
-                          {tech}
-                        </Tag>
-                      ))}
-                    </div>
+                    <p className="text-text-secondary text-sm leading-relaxed">{project.contribution}</p>
                   </div>
                 )}
 
-                {project.contribution && (
-                  <div className="border-t border-border pt-4">
-                    <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-text-secondary mb-1.5">
-                      Contribution
-                    </h3>
-                    <p className="text-text-secondary text-sm leading-relaxed">
-                      {project.contribution}
-                    </p>
-                  </div>
-                )}
+                <div>
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-accent mb-1.5">
+                    Current Status
+                  </h3>
+                  <p className="text-text-secondary text-sm leading-relaxed">{project.status}</p>
+                </div>
               </div>
             </div>
           </motion.div>
