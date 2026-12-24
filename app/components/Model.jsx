@@ -84,7 +84,7 @@ export default function Model({ onSelect }) {
             className="mt-2 w-full rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             type="submit"
           >
-            Continue to portfolio
+            {selectedView === "admin" ? "Continue to Admin Login" : "Continue to portfolio"}
           </button>
         </form>
       </section>

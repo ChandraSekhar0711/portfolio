@@ -1,6 +1,8 @@
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./context/ThemeContext";
+import { AuthProvider } from "./context/AuthContext";
+import { PortfolioProvider } from "./context/PortfolioContext";
 import { personal } from "./lib/data/personal";
 
 const inter = Inter({
@@ -52,7 +54,11 @@ export default function RootLayout({ children }) {
         className={`${inter.variable} font-sans antialiased leading-7 overflow-x-hidden`}
         suppressHydrationWarning
       >
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <AuthProvider>
+            <PortfolioProvider>{children}</PortfolioProvider>
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

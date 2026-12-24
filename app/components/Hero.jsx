@@ -1,12 +1,15 @@
+"use client";
+
 import * as motion from "motion/react-client";
 import { Github, Linkedin, Code2, ArrowRight, Download } from "lucide-react";
 import { fadeUp, fadeIn, scaleIn, stagger } from "@/app/lib/motion";
-import { personal } from "@/app/lib/data/personal";
+import { usePortfolio } from "@/app/context/PortfolioContext";
 import Button from "./Button";
 import HeroCode from "./HeroCode";
 import Tooltip from "./Tooltip";
 
 const Hero = () => {
+  const { profile: personal } = usePortfolio();
   return (
     <section
       id="top"
@@ -50,7 +53,17 @@ const Hero = () => {
             <Button href="#projects" variant="primary" size="lg" icon={ArrowRight}>
               View Projects
             </Button>
-            <Button href={personal.resumeUrl} download variant="outline" size="lg" icon={Download}>
+            <Button
+              href={
+                personal.resumeUrl?.startsWith("/api/files/")
+                  ? `${personal.resumeUrl}${personal.resumeUrl.includes("?") ? "&" : "?"}download=1`
+                  : personal.resumeUrl
+              }
+              download
+              variant="outline"
+              size="lg"
+              icon={Download}
+            >
               Download Resume
             </Button>
             <Button href="#contact" variant="ghost" size="lg">

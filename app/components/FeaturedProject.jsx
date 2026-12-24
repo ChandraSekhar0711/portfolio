@@ -1,8 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import * as motion from "motion/react-client";
 import { CheckCircle2, Circle, Clock, Github, ExternalLink, ImageOff } from "lucide-react";
 import { fadeUp, scaleIn, stagger, viewportOnce } from "@/app/lib/motion";
-import { featuredProject } from "@/app/lib/data/projects";
+import { usePortfolio } from "@/app/context/PortfolioContext";
 import SectionHeading from "./SectionHeading";
 import SectionWrapper from "./SectionWrapper";
 import Card from "./Card";
@@ -21,8 +23,14 @@ const STATUS_LABEL = {
 };
 
 const FeaturedProject = () => {
+  const { featuredProject } = usePortfolio();
   if (!featuredProject) return null;
-  const project = featuredProject;
+  const project = {
+    ...featuredProject,
+    images: Array.isArray(featuredProject.images) ? featuredProject.images : [],
+    stack: Array.isArray(featuredProject.stack) ? featuredProject.stack : [],
+    statusSteps: Array.isArray(featuredProject.statusSteps) ? featuredProject.statusSteps : [],
+  };
 
   return (
     <SectionWrapper id="featured-project">

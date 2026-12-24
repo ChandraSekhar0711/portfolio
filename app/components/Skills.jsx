@@ -1,7 +1,9 @@
+"use client";
+
 import * as motion from "motion/react-client";
 import { Code2, Server, Database, Cloud, Wrench } from "lucide-react";
 import { fadeUp, stagger, viewportOnce } from "@/app/lib/motion";
-import { skillGroups } from "@/app/lib/data/skills";
+import { usePortfolio } from "@/app/context/PortfolioContext";
 import SectionHeading from "./SectionHeading";
 import SectionWrapper from "./SectionWrapper";
 import Card from "./Card";
@@ -9,6 +11,7 @@ import Card from "./Card";
 const ICONS = { Code2, Server, Database, Cloud, Wrench };
 
 const Skills = () => {
+  const { skillGroups } = usePortfolio();
   return (
     <SectionWrapper id="skills">
       <SectionHeading
@@ -25,7 +28,7 @@ const Skills = () => {
         className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
       >
         {skillGroups.map((group) => {
-          const Icon = ICONS[group.icon];
+          const Icon = ICONS[group.icon] || Code2;
           return (
             <motion.div key={group.category} variants={fadeUp} whileHover={{ y: -4 }}>
               <Card className="p-6 h-full">

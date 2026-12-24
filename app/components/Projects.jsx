@@ -3,7 +3,7 @@
 import { useState } from "react";
 import * as motion from "motion/react-client";
 import { fadeUp, viewportOnce } from "@/app/lib/motion";
-import { projects } from "@/app/lib/data/projects";
+import { usePortfolio } from "@/app/context/PortfolioContext";
 import SectionHeading from "./SectionHeading";
 import SectionWrapper from "./SectionWrapper";
 import ProjectCard from "./ProjectCard";
@@ -11,6 +11,7 @@ import ProjectModal from "./ProjectModal";
 import ProjectShowcase from "./ProjectShowcase";
 
 const Projects = () => {
+  const { projects } = usePortfolio();
   const [selectedProject, setSelectedProject] = useState(null);
 
   return (

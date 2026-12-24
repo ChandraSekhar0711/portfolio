@@ -1,0 +1,211 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Shared Security Helpers ----
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.admin == true
+        && request.auth.token.role == 'admin'
+        && request.auth.token.email in ['chandutogiri3@gmail.com'];
+    }
+
+    function isShortString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || isShortString(data[key], maxLen);
+    }
+
+    function isOptionalBool(data, key) {
+      return !(key in data) || data[key] is bool;
+    }
+
+    function isOptionalNumber(data, key) {
+      return !(key in data) || data[key] is number;
+    }
+
+    function isBoundedStringList(val, maxItems) {
+      return val is list
+        && val.size() <= maxItems
+        && (val.size() == 0 || val[0] is string);
+    }
+
+    // ---- Entity Validation Helpers ----
+    function isValidProfile(data) {
+      return data.keys().hasAll(['name', 'role', 'published'])
+        && data.keys().hasOnly([
+          'name', 'shortName', 'role', 'altRole', 'email', 'location',
+          'yearsExperience', 'availability', 'resumeUrl', 'resumeFileName',
+          'resumeSize', 'links', 'education', 'certifications', 'published',
+          'updatedAt'
+        ])
+        && isShortString(data.name, 120) && data.name.size() >= 1
+        && isOptionalString(data, 'shortName', 80)
+        && isShortString(data.role, 120) && data.role.size() >= 1
+        && isOptionalString(data, 'altRole', 160)
+        && isOptionalString(data, 'email', 254)
+        && isOptionalString(data, 'location', 120)
+        && isOptionalNumber(data, 'yearsExperience')
+        && isOptionalString(data, 'availability', 200)
+        && isOptionalString(data, 'resumeUrl', 300)
+        && isOptionalString(data, 'resumeFileName', 120)
+        && isOptionalNumber(data, 'resumeSize')
+        && (!('links' in data) || data.links is map)
+        && (!('education' in data) || data.education is map)
+        && (!('certifications' in data) || (data.certifications is list && data.certifications.size() <= 20))
+        && data.published is bool;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll(['slug', 'title', 'tagline', 'published'])
+        && data.keys().hasOnly([
+          'slug', 'title', 'tagline', 'description', 'status', 'duration',
+          'featured', 'overview', 'problem', 'solution', 'contribution',
+          'features', 'stack', 'statusSteps', 'github', 'demo', 'images',
+          'order', 'published', 'updatedAt'
+        ])
+        && isValidId(data.slug)
+        && isShortString(data.title, 120) && data.title.size() >= 1
+        && isShortString(data.tagline, 300) && data.tagline.size() >= 1
+        && isOptionalString(data, 'description', 1000)
+        && isOptionalString(data, 'status', 60)
+        && isOptionalString(data, 'duration', 80)
+        && isOptionalBool(data, 'featured')
+        && isOptionalString(data, 'overview', 2000)
+        && isOptionalString(data, 'problem', 2000)
+        && isOptionalString(data, 'solution', 2000)
+        && isOptionalString(data, 'contribution', 2000)
+        && (!('features' in data) || isBoundedStringList(data.features, 25))
+        && (!('stack' in data) || isBoundedStringList(data.stack, 30))
+        && (!('statusSteps' in data) || (data.statusSteps is list && data.statusSteps.size() <= 20))
+        && isOptionalString(data, 'github', 300)
+        && isOptionalString(data, 'demo', 300)
+        && (!('images' in data) || isBoundedStringList(data.images, 20))
+        && isOptionalNumber(data, 'order')
+        && data.published is bool;
+    }
+
+    function isValidExperience(data) {
+      return data.keys().hasAll(['company', 'role', 'duration', 'published'])
+        && data.keys().hasOnly([
+          'company', 'role', 'duration', 'durationShort', 'type',
+          'location', 'stack', 'bullets', 'order', 'published', 'updatedAt'
+        ])
+        && isShortString(data.company, 120) && data.company.size() >= 1
+        && isShortString(data.role, 140) && data.role.size() >= 1
+        && isShortString(data.duration, 80) && data.duration.size() >= 1
+        && isOptionalString(data, 'durationShort', 60)
+        && isOptionalString(data, 'type', 60)
+        && isOptionalString(data, 'location', 120)
+        && (!('stack' in data) || isBoundedStringList(data.stack, 30))
+        && (!('bullets' in data) || isBoundedStringList(data.bullets, 30))
+        && isOptionalNumber(data, 'order')
+        && data.published is bool;
+    }
+
+    function isValidSkillGroup(data) {
+      return data.keys().hasAll(['category', 'icon', 'skills', 'published'])
+        && data.keys().hasOnly([
+          'category', 'icon', 'skills', 'order', 'published', 'updatedAt'
+        ])
+        && isShortString(data.category, 80) && data.category.size() >= 1
+        && isShortString(data.icon, 40) && data.icon.size() >= 1
+        && isBoundedStringList(data.skills, 40)
+        && isOptionalNumber(data, 'order')
+        && data.published is bool;
+    }
+
+    function isValidTechLayer(data) {
+      return data.keys().hasAll(['layer', 'items', 'published'])
+        && data.keys().hasOnly([
+          'layer', 'items', 'order', 'published', 'updatedAt'
+        ])
+        && isShortString(data.layer, 80) && data.layer.size() >= 1
+        && isBoundedStringList(data.items, 30)
+        && isOptionalNumber(data, 'order')
+        && data.published is bool;
+    }
+
+    // ---- Server-Only Security & File Storage Collections ----
+    // Accessed exclusively by Firebase Admin SDK in Next.js API routes.
+    match /admin_otps/{docId} {
+      allow read, write: if false;
+    }
+
+    match /admin_rate_limits/{docId} {
+      allow read, write: if false;
+    }
+
+    match /portfolio_files/{fileId}/{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Public Portfolio Collections (Read-only for recruiters, write for verified admin) ----
+    match /portfolio/{docId} {
+      allow get: if isValidId(docId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create: if isAdmin() && isValidId(docId) && isValidProfile(incoming());
+      allow update: if isAdmin() && isValidId(docId) && isValidProfile(incoming());
+      allow delete: if isAdmin() && isValidId(docId);
+    }
+
+    match /portfolio_projects/{projectId} {
+      allow get: if isValidId(projectId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create: if isAdmin() && isValidId(projectId) && isValidProject(incoming());
+      allow update: if isAdmin() && isValidId(projectId) && isValidProject(incoming());
+      allow delete: if isAdmin() && isValidId(projectId);
+    }
+
+    match /portfolio_experience/{experienceId} {
+      allow get: if isValidId(experienceId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create: if isAdmin() && isValidId(experienceId) && isValidExperience(incoming());
+      allow update: if isAdmin() && isValidId(experienceId) && isValidExperience(incoming());
+      allow delete: if isAdmin() && isValidId(experienceId);
+    }
+
+    match /portfolio_skills/{groupId} {
+      allow get: if isValidId(groupId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create: if isAdmin() && isValidId(groupId) && isValidSkillGroup(incoming());
+      allow update: if isAdmin() && isValidId(groupId) && isValidSkillGroup(incoming());
+      allow delete: if isAdmin() && isValidId(groupId);
+    }
+
+    match /portfolio_tech/{layerId} {
+      allow get: if isValidId(layerId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create: if isAdmin() && isValidId(layerId) && isValidTechLayer(incoming());
+      allow update: if isAdmin() && isValidId(layerId) && isValidTechLayer(incoming());
+      allow delete: if isAdmin() && isValidId(layerId);
+    }
+  }
+}

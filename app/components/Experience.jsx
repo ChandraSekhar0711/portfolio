@@ -1,12 +1,15 @@
+"use client";
+
 import * as motion from "motion/react-client";
 import { Briefcase, MapPin, Calendar } from "lucide-react";
 import { fadeUp, stagger, viewportOnce } from "@/app/lib/motion";
-import { experience } from "@/app/lib/data/experience";
+import { usePortfolio } from "@/app/context/PortfolioContext";
 import SectionHeading from "./SectionHeading";
 import SectionWrapper from "./SectionWrapper";
 import Card from "./Card";
 
 const Experience = () => {
+  const { experience } = usePortfolio();
   return (
     <SectionWrapper id="experience" className="bg-bg-secondary/40">
       <SectionHeading

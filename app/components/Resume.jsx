@@ -1,5 +1,7 @@
+"use client";
+
 import { FileText, Download } from "lucide-react";
-import { personal } from "@/app/lib/data/personal";
+import { usePortfolio } from "@/app/context/PortfolioContext";
 import SectionWrapper from "./SectionWrapper";
 import Card from "./Card";
 import Button from "./Button";
@@ -18,6 +20,11 @@ const HIGHLIGHTS = [
 ];
 
 const Resume = () => {
+  const { profile: personal } = usePortfolio();
+  const resumeUrl = personal.resumeUrl || "/Thogiri_ChandraSekharRao.pdf";
+  const downloadUrl = resumeUrl.startsWith("/api/files/")
+    ? `${resumeUrl}${resumeUrl.includes("?") ? "&" : "?"}download=1`
+    : resumeUrl;
   return (
     <SectionWrapper id="resume">
       <Card hover={false} className="p-8 sm:p-12 flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
@@ -38,10 +45,10 @@ const Resume = () => {
             ))}
           </div>
           <div className="flex flex-wrap justify-center lg:justify-start gap-4">
-            <Button href={personal.resumeUrl} variant="outline" icon={FileText} size="lg">
+            <Button href={resumeUrl} variant="outline" icon={FileText} size="lg">
               View Resume
             </Button>
-            <Button href={personal.resumeUrl} download variant="primary" icon={Download} size="lg">
+            <Button href={downloadUrl} download variant="primary" icon={Download} size="lg">
               Download Resume
             </Button>
           </div>

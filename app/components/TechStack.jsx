@@ -1,12 +1,15 @@
+"use client";
+
 import * as motion from "motion/react-client";
 import { ArrowRight, ArrowDown } from "lucide-react";
 import { fadeUp, stagger, viewportOnce } from "@/app/lib/motion";
-import { techEcosystem } from "@/app/lib/data/techEcosystem";
+import { usePortfolio } from "@/app/context/PortfolioContext";
 import SectionHeading from "./SectionHeading";
 import SectionWrapper from "./SectionWrapper";
 import Card from "./Card";
 
 const TechStack = () => {
+  const { techEcosystem } = usePortfolio();
   return (
     <SectionWrapper id="tech-ecosystem" className="bg-bg-secondary/40">
       <SectionHeading

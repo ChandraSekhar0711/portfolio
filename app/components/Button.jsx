@@ -46,9 +46,17 @@ const Button = ({
 
   if (href && !disabled) {
     const isExternal = href.startsWith("http");
-    if (isExternal) {
+    const isFileApi = href.startsWith("/api/files/");
+    const isDownload = Boolean(props.download);
+    if (isExternal || isFileApi || isDownload) {
       return (
-        <a href={href} target="_blank" rel="noreferrer" className={classes} {...props}>
+        <a
+          href={href}
+          target={isDownload ? undefined : "_blank"}
+          rel={isDownload ? undefined : "noreferrer"}
+          className={classes}
+          {...props}
+        >
           {content}
         </a>
       );

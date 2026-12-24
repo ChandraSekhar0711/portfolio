@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -12,7 +11,7 @@ import {
   UserRound,
 } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
-import { personal } from "@/app/lib/data/personal";
+import { usePortfolio } from "@/app/context/PortfolioContext";
 
 const NAV_LINKS = [
   { href: "#top", label: "Home", id: "top", icon: House },
@@ -24,6 +23,7 @@ const NAV_LINKS = [
 ];
 
 const NavBar = () => {
+  const { profile: personal } = usePortfolio();
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeId, setActiveId] = useState("top");
 
@@ -95,14 +95,18 @@ const NavBar = () => {
 
           <div className="flex items-center gap-3">
             <ThemeToggle />
-            <Link
-              href={personal.resumeUrl}
+            <a
+              href={
+                personal.resumeUrl?.startsWith("/api/files/")
+                  ? `${personal.resumeUrl}${personal.resumeUrl.includes("?") ? "&" : "?"}download=1`
+                  : personal.resumeUrl
+              }
               download
               className="hidden items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90 lg:inline-flex"
             >
               Resume
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
+            </a>
           </div>
         </div>
       </nav>

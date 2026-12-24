@@ -1,8 +1,9 @@
+"use client";
+
 import * as motion from "motion/react-client";
 import { GraduationCap, Award } from "lucide-react";
 import { fadeUp, scaleIn, viewportOnce } from "@/app/lib/motion";
-import { education, certifications } from "@/app/lib/data/education";
-import { personal } from "@/app/lib/data/personal";
+import { usePortfolio } from "@/app/context/PortfolioContext";
 import SectionHeading from "./SectionHeading";
 import SectionWrapper from "./SectionWrapper";
 import Card from "./Card";
@@ -10,6 +11,7 @@ import Image from "next/image";
 import portfolioImage from "../../assets/portfolio.jpg";
 
 const About = () => {
+  const { profile: personal, education, certifications } = usePortfolio();
   return (
     <SectionWrapper id="about">
       <SectionHeading eyebrow="Introduction" title="About Me" />

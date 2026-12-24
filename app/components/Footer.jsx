@@ -1,5 +1,8 @@
-import { Github, Linkedin, Code2, Mail } from "lucide-react";
-import { personal } from "@/app/lib/data/personal";
+"use client";
+
+import Link from "next/link";
+import { Github, Linkedin, Code2, Mail, ShieldCheck } from "lucide-react";
+import { usePortfolio } from "@/app/context/PortfolioContext";
 import Tooltip from "./Tooltip";
 
 const NAV_LINKS = [
@@ -10,13 +13,14 @@ const NAV_LINKS = [
   { href: "#contact", label: "Contact" },
 ];
 
-const SOCIAL_LINKS = [
-  { label: "GitHub", href: personal.links.github, icon: Github },
-  { label: "LinkedIn", href: personal.links.linkedin, icon: Linkedin },
-  { label: "LeetCode", href: personal.links.leetcode, icon: Code2 },
-];
-
 const Footer = () => {
+  const { profile: personal } = usePortfolio();
+  const SOCIAL_LINKS = [
+    { label: "GitHub", href: personal.links?.github || "", icon: Github },
+    { label: "LinkedIn", href: personal.links?.linkedin || "", icon: Linkedin },
+    { label: "LeetCode", href: personal.links?.leetcode || "", icon: Code2 },
+  ];
+
   return (
     <footer className="w-full px-[6%] sm:px-[10%] py-12 border-t border-border">
       <div className="max-w-6xl mx-auto flex flex-col gap-8">
@@ -62,7 +66,17 @@ const Footer = () => {
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-border pt-6 text-sm text-text-muted">
           <p>© 2026 Chandra Sekhar Rao Thogiri. All rights reserved.</p>
-          <p>Built with React / Next.js</p>
+          <div className="flex items-center gap-4">
+            <p>Built with React / Next.js</p>
+            <span aria-hidden="true" className="text-border">|</span>
+            <Link
+              href="/admin"
+              className="inline-flex items-center gap-1.5 text-text-muted transition-colors hover:text-accent"
+            >
+              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Admin</span>
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

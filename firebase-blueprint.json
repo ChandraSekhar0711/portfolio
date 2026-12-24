@@ -1,0 +1,179 @@
+{
+  "entities": {
+    "PortfolioProfile": {
+      "title": "Portfolio Profile",
+      "description": "Public personal details, links, education, and certifications displayed on the recruiter portfolio.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "shortName": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "maxLength": 120 },
+        "altRole": { "type": "string", "maxLength": 160 },
+        "email": { "type": "string", "maxLength": 254 },
+        "location": { "type": "string", "maxLength": 120 },
+        "yearsExperience": { "type": "number" },
+        "availability": { "type": "string", "maxLength": 200 },
+        "resumeUrl": { "type": "string", "maxLength": 300 },
+        "resumeFileName": { "type": "string", "maxLength": 120 },
+        "resumeSize": { "type": "number" },
+        "links": { "type": "object" },
+        "education": { "type": "object" },
+        "certifications": { "type": "array" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "role", "published"]
+    },
+    "PortfolioProject": {
+      "title": "Portfolio Project",
+      "description": "A project card and detailed modal record shown on the portfolio.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 300 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "maxLength": 60 },
+        "duration": { "type": "string", "maxLength": 80 },
+        "featured": { "type": "boolean" },
+        "overview": { "type": "string", "maxLength": 2000 },
+        "problem": { "type": "string", "maxLength": 2000 },
+        "solution": { "type": "string", "maxLength": 2000 },
+        "contribution": { "type": "string", "maxLength": 2000 },
+        "features": { "type": "array" },
+        "stack": { "type": "array" },
+        "statusSteps": { "type": "array" },
+        "github": { "type": "string", "maxLength": 300 },
+        "demo": { "type": "string", "maxLength": 300 },
+        "images": { "type": "array" },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "tagline", "published"]
+    },
+    "PortfolioExperience": {
+      "title": "Portfolio Experience",
+      "description": "Work experience entry shown in the Experience section.",
+      "type": "object",
+      "properties": {
+        "company": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "maxLength": 140 },
+        "duration": { "type": "string", "maxLength": 80 },
+        "durationShort": { "type": "string", "maxLength": 60 },
+        "type": { "type": "string", "maxLength": 60 },
+        "location": { "type": "string", "maxLength": 120 },
+        "stack": { "type": "array" },
+        "bullets": { "type": "array" },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["company", "role", "duration", "published"]
+    },
+    "PortfolioSkillGroup": {
+      "title": "Portfolio Skill Group",
+      "description": "Categorized technical skills displayed in the Skills section.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "maxLength": 80 },
+        "icon": { "type": "string", "maxLength": 40 },
+        "skills": { "type": "array" },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "icon", "skills", "published"]
+    },
+    "PortfolioTechLayer": {
+      "title": "Portfolio Tech Layer",
+      "description": "Technology ecosystem layer displayed in the TechStack section.",
+      "type": "object",
+      "properties": {
+        "layer": { "type": "string", "maxLength": 80 },
+        "items": { "type": "array" },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["layer", "items", "published"]
+    },
+    "AdminOtpRecord": {
+      "title": "Admin OTP Record",
+      "description": "Server-only hashed one-time password record. Strictly denied to all clients.",
+      "type": "object",
+      "properties": {
+        "emailHash": { "type": "string" },
+        "salt": { "type": "string" },
+        "otpHash": { "type": "string" },
+        "attempts": { "type": "number" },
+        "used": { "type": "boolean" },
+        "createdAt": { "type": "number" },
+        "expiresAt": { "type": "number" }
+      },
+      "required": ["emailHash", "salt", "otpHash", "attempts", "used", "expiresAt"]
+    },
+    "AdminRateLimitRecord": {
+      "title": "Admin Rate Limit Record",
+      "description": "Server-only rate limiting and cooldown counter. Strictly denied to all clients.",
+      "type": "object",
+      "properties": {
+        "count": { "type": "number" },
+        "windowStart": { "type": "number" },
+        "lastRequestAt": { "type": "number" },
+        "expiresAt": { "type": "number" }
+      },
+      "required": ["count", "windowStart"]
+    },
+    "PortfolioFile": {
+      "title": "Portfolio File",
+      "description": "Server-only chunked binary file metadata for uploaded PDF resumes and project images.",
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string", "enum": ["resume", "project-image"] },
+        "fileName": { "type": "string", "maxLength": 120 },
+        "contentType": { "type": "string", "maxLength": 80 },
+        "size": { "type": "number" },
+        "chunkCount": { "type": "number" },
+        "published": { "type": "boolean" },
+        "uploadedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["kind", "fileName", "contentType", "size", "chunkCount", "published"]
+    }
+  },
+  "firestore": {
+    "/portfolio/{docId}": {
+      "schema": { "$ref": "#/entities/PortfolioProfile" },
+      "description": "Published profile, education, and certifications document (e.g. /portfolio/profile)."
+    },
+    "/portfolio_projects/{projectId}": {
+      "schema": { "$ref": "#/entities/PortfolioProject" },
+      "description": "Portfolio project records."
+    },
+    "/portfolio_experience/{experienceId}": {
+      "schema": { "$ref": "#/entities/PortfolioExperience" },
+      "description": "Work experience records."
+    },
+    "/portfolio_skills/{groupId}": {
+      "schema": { "$ref": "#/entities/PortfolioSkillGroup" },
+      "description": "Technical skill group records."
+    },
+    "/portfolio_tech/{layerId}": {
+      "schema": { "$ref": "#/entities/PortfolioTechLayer" },
+      "description": "Tech ecosystem layer records."
+    },
+    "/admin_otps/{docId}": {
+      "schema": { "$ref": "#/entities/AdminOtpRecord" },
+      "description": "Server-only hashed OTP store."
+    },
+    "/admin_rate_limits/{docId}": {
+      "schema": { "$ref": "#/entities/AdminRateLimitRecord" },
+      "description": "Server-only rate-limit store."
+    },
+    "/portfolio_files/{fileId}": {
+      "schema": { "$ref": "#/entities/PortfolioFile" },
+      "description": "Server-only uploaded resume and project image storage metadata."
+    }
+  }
+}

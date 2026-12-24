@@ -1,15 +1,18 @@
+"use client";
+
 import * as motion from "motion/react-client";
 import { fadeUp, stagger, viewportOnce } from "@/app/lib/motion";
-import { personal } from "@/app/lib/data/personal";
-
-const STATS = [
-  { value: `${personal.yearsExperience}+`, label: "Years Experience" },
-  { value: "React / Next.js", label: "Primary Focus" },
-  { value: "Full Stack", label: "Development" },
-  { value: "AWS Certified", label: "Cloud" },
-];
+import { usePortfolio } from "@/app/context/PortfolioContext";
 
 const Stats = () => {
+  const { profile: personal } = usePortfolio();
+  const STATS = [
+    { value: `${personal.yearsExperience}+`, label: "Years Experience" },
+    { value: "React / Next.js", label: "Primary Focus" },
+    { value: "Full Stack", label: "Development" },
+    { value: "AWS Certified", label: "Cloud" },
+  ];
+
   return (
     <section className="w-full px-[6%] sm:px-[10%] py-16 border-y border-border bg-bg-secondary/40">
       <motion.div
