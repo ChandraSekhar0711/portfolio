@@ -21,28 +21,31 @@ const Skills = () => {
       />
 
       <motion.div
-        variants={stagger(0.1)}
+        variants={stagger(0.08)}
         initial="hidden"
         whileInView="show"
         viewport={viewportOnce}
-        className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
+        className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"
       >
         {skillGroups.map((group) => {
           const Icon = ICONS[group.icon] || Code2;
+          const skills = Array.isArray(group.skills) ? group.skills : [];
           return (
-            <motion.div key={group.category} variants={fadeUp} whileHover={{ y: -4 }}>
-              <Card className="p-6 h-full">
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center">
+            <motion.div key={group.id || group.category} variants={fadeUp} className="h-full">
+              <Card className="p-5 h-full">
+                <div className="flex items-center gap-3 mb-3.5">
+                  <span className="w-8 h-8 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center shrink-0">
                     <Icon className="w-4 h-4 text-accent" aria-hidden="true" />
                   </span>
-                  <h3 className="font-semibold text-text">{group.category}</h3>
+                  <h3 className="text-base font-semibold text-text">
+                    {group.category}
+                  </h3>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {group.skills.map((skill) => (
+                  {skills.map((skill) => (
                     <span
                       key={skill}
-                      className="text-xs font-medium px-3 py-1.5 rounded-full bg-bg-secondary border border-border text-text-secondary"
+                      className="text-xs font-medium px-2.5 py-1 rounded-full bg-bg-secondary border border-border text-text-secondary"
                     >
                       {skill}
                     </span>
