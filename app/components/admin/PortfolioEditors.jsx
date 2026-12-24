@@ -21,6 +21,16 @@ import {
 } from "lucide-react";
 import Card from "../Card";
 import Button from "../Button";
+import ExperienceProjectsEditor, {
+  createEmptyProject,
+  normalizeProjectsForEditor,
+} from "./ExperienceProjectsEditor";
+import {
+  calculateDurationShort,
+  formatExperienceDuration,
+  parseDurationString,
+  validateExperienceDates,
+} from "@/app/lib/experienceDates";
 
 const INPUT_CLASS =
   "w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20";
@@ -660,39 +670,92 @@ const SECTION_META = {
     emptyForm: () => ({
       company: "",
       role: "",
+      startDate: "",
+      endDate: "",
+      isCurrent: false,
       duration: "",
       durationShort: "",
       type: "Full-Time",
       location: "",
       stackText: "",
-      bulletsText: "",
+      projects: [createEmptyProject()],
       order: 0,
       published: true,
     }),
-    fromItem: (item) => ({
-      company: item.company || "",
-      role: item.role || "",
-      duration: item.duration || "",
-      durationShort: item.durationShort || "",
-      type: item.type || "Full-Time",
-      location: item.location || "",
-      stackText: (item.stack || []).join(", "),
-      bulletsText: (item.bullets || []).join("\n"),
-      order: Number(item.order) || 0,
-      published: item.published !== false,
-    }),
-    toPayload: (form) => ({
-      company: form.company,
-      role: form.role,
-      duration: form.duration,
-      durationShort: form.durationShort,
-      type: form.type,
-      location: form.location,
-      stack: commaToArray(form.stackText),
-      bullets: linesToArray(form.bulletsText),
-      order: Number(form.order) || 0,
-      published: Boolean(form.published),
-    }),
+    fromItem: (item) => {
+      const parsed = parseDurationString(item.duration);
+      const isCurrent =
+        typeof item.isCurrent === "boolean" ? item.isCurrent : parsed.isCurrent;
+      const startDate = item.startDate || parsed.startDate || "";
+      const endDate = isCurrent ? "" : item.endDate || parsed.endDate || "";
+      return {
+        company: item.company || "",
+        role: item.role || "",
+        startDate,
+        endDate,
+        isCurrent,
+        duration: item.duration || "",
+        durationShort: item.durationShort || "",
+        type: item.type || "Full-Time",
+        location: item.location || "",
+        stackText: (item.stack || []).join(", "),
+        projects: normalizeProjectsForEditor(item),
+        order: Number(item.order) || 0,
+        published: item.published !== false,
+      };
+    },
+    toPayload: (form) => {
+      const cleanedProjects = (Array.isArray(form.projects) ? form.projects : [])
+        .map((project, index) => ({
+          id: project.id || `proj-${index + 1}`,
+          name: String(project.name || "").trim(),
+          responsibilities: (Array.isArray(project.responsibilities)
+            ? project.responsibilities
+            : []
+          )
+            .map((r) => String(r || "").trim())
+            .filter(Boolean),
+        }))
+        .filter((project) => project.name || project.responsibilities.length > 0);
+
+      const flattenedBullets = cleanedProjects
+        .flatMap((project) => project.responsibilities)
+        .slice(0, 30);
+
+      const startDate = String(form.startDate || "").trim();
+      const isCurrent = Boolean(form.isCurrent);
+      const endDate = isCurrent ? "" : String(form.endDate || "").trim();
+      const hasStructuredDates = Boolean(startDate || endDate || isCurrent);
+      const duration = hasStructuredDates
+        ? formatExperienceDuration({
+            startDate,
+            endDate,
+            isCurrent,
+            fallback: form.duration,
+          })
+        : form.duration;
+      const durationShort = hasStructuredDates
+        ? calculateDurationShort({ startDate, endDate, isCurrent }) ||
+          form.durationShort
+        : form.durationShort;
+
+      return {
+        company: form.company,
+        role: form.role,
+        startDate,
+        endDate,
+        isCurrent,
+        duration,
+        durationShort,
+        type: form.type,
+        location: form.location,
+        stack: commaToArray(form.stackText),
+        projects: cleanedProjects,
+        bullets: flattenedBullets,
+        order: Number(form.order) || 0,
+        published: Boolean(form.published),
+      };
+    },
   },
   skills: {
     singular: "Skill Group",
@@ -758,6 +821,7 @@ export function CollectionEditor({
   const [uploadingImage, setUploadingImage] = useState(false);
   const [replacingIndex, setReplacingIndex] = useState(null);
   const [imageError, setImageError] = useState("");
+  const [dateError, setDateError] = useState("");
   const addImageInputRef = useRef(null);
   const replaceImageInputRef = useRef(null);
 
@@ -765,12 +829,14 @@ export function CollectionEditor({
     setEditingItem(null);
     setConfirmDeleteId(null);
     setImageError("");
+    setDateError("");
     setForm(meta.emptyForm());
   }, [section, meta]);
 
   function openNew() {
     setEditingItem({});
     setImageError("");
+    setDateError("");
     setForm({ ...meta.emptyForm(), order: items.length });
     setConfirmDeleteId(null);
   }
@@ -778,6 +844,7 @@ export function CollectionEditor({
   function openEdit(item) {
     setEditingItem(item);
     setImageError("");
+    setDateError("");
     setForm(meta.fromItem(item));
     setConfirmDeleteId(null);
   }
@@ -785,6 +852,7 @@ export function CollectionEditor({
   function closeEditor() {
     setEditingItem(null);
     setImageError("");
+    setDateError("");
     setForm(meta.emptyForm());
   }
 
@@ -868,6 +936,18 @@ export function CollectionEditor({
 
   async function handleSubmit(event) {
     event.preventDefault();
+    if (section === "experience") {
+      const validationMsg = validateExperienceDates({
+        startDate: form.startDate,
+        endDate: form.endDate,
+        isCurrent: form.isCurrent,
+      });
+      if (validationMsg) {
+        setDateError(validationMsg);
+        return;
+      }
+      setDateError("");
+    }
     const payload = meta.toPayload(form, editingItem);
     const ok = editingItem?.id
       ? await onUpdate(section, editingItem.id, payload)
@@ -1159,13 +1239,92 @@ export function CollectionEditor({
                   />
                 </div>
                 <div>
-                  <label className={LABEL_CLASS}>Duration *</label>
+                  <label className={LABEL_CLASS}>Start Date *</label>
                   <input
+                    type="month"
                     required
                     className={INPUT_CLASS}
-                    value={form.duration}
-                    onChange={(e) => setForm({ ...form, duration: e.target.value })}
+                    value={form.startDate || ""}
+                    onChange={(e) => {
+                      setDateError("");
+                      setForm({ ...form, startDate: e.target.value });
+                    }}
                   />
+                </div>
+                <div>
+                  <label className={LABEL_CLASS}>
+                    {form.isCurrent ? "End Date" : "End Date *"}
+                  </label>
+                  {form.isCurrent ? (
+                    <input
+                      type="text"
+                      disabled
+                      value="Present"
+                      aria-label="End Date (Currently Working Here)"
+                      className={`${INPUT_CLASS} cursor-not-allowed bg-bg-secondary text-text-muted opacity-80`}
+                    />
+                  ) : (
+                    <input
+                      type="month"
+                      required
+                      min={form.startDate || undefined}
+                      className={INPUT_CLASS}
+                      value={form.endDate || ""}
+                      onChange={(e) => {
+                        setDateError("");
+                        setForm({ ...form, endDate: e.target.value });
+                      }}
+                    />
+                  )}
+                </div>
+                <div className="sm:col-span-2 flex flex-col gap-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-text-secondary">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(form.isCurrent)}
+                        onChange={(e) => {
+                          const checked = e.target.checked;
+                          setDateError("");
+                          setForm({
+                            ...form,
+                            isCurrent: checked,
+                            endDate: checked ? "" : form.endDate,
+                          });
+                        }}
+                        className="h-4 w-4 accent-[var(--color-accent)]"
+                      />
+                      Currently Working Here
+                    </label>
+                    {form.startDate &&
+                      (form.isCurrent ||
+                        (form.endDate && form.endDate >= form.startDate)) && (
+                        <p className="text-xs text-text-muted">
+                          Display:{" "}
+                          <span className="font-medium text-text-secondary">
+                            {[
+                              formatExperienceDuration({
+                                startDate: form.startDate,
+                                endDate: form.endDate,
+                                isCurrent: form.isCurrent,
+                              }),
+                              calculateDurationShort({
+                                startDate: form.startDate,
+                                endDate: form.endDate,
+                                isCurrent: form.isCurrent,
+                              }),
+                            ]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </span>
+                        </p>
+                      )}
+                  </div>
+                  {dateError && (
+                    <p role="alert" className="text-xs text-danger">
+                      {dateError}
+                    </p>
+                  )}
                 </div>
                 <div>
                   <label className={LABEL_CLASS}>Location</label>
@@ -1183,14 +1342,6 @@ export function CollectionEditor({
                     onChange={(e) => setForm({ ...form, type: e.target.value })}
                   />
                 </div>
-                <div>
-                  <label className={LABEL_CLASS}>Short Duration</label>
-                  <input
-                    className={INPUT_CLASS}
-                    value={form.durationShort}
-                    onChange={(e) => setForm({ ...form, durationShort: e.target.value })}
-                  />
-                </div>
                 <div className="sm:col-span-2">
                   <label className={LABEL_CLASS}>Tech Stack (comma-separated)</label>
                   <input
@@ -1199,13 +1350,11 @@ export function CollectionEditor({
                     onChange={(e) => setForm({ ...form, stackText: e.target.value })}
                   />
                 </div>
-                <div className="sm:col-span-2">
-                  <label className={LABEL_CLASS}>Highlights / Bullets (one per line)</label>
-                  <textarea
-                    rows={5}
-                    className={INPUT_CLASS}
-                    value={form.bulletsText}
-                    onChange={(e) => setForm({ ...form, bulletsText: e.target.value })}
+                <div className="sm:col-span-2 pt-2 border-t border-border">
+                  <ExperienceProjectsEditor
+                    key={editingItem?.id || "new-experience"}
+                    projects={form.projects}
+                    onChange={(projects) => setForm({ ...form, projects })}
                   />
                 </div>
                 <div className="flex items-center gap-6 sm:col-span-2">
@@ -1359,6 +1508,29 @@ export function CollectionEditor({
             item.role ||
             (Array.isArray(item.skills) ? item.skills.join(", ") : "") ||
             (Array.isArray(item.items) ? item.items.join(", ") : "");
+          const formattedExpDuration =
+            section === "experience"
+              ? formatExperienceDuration({
+                  startDate: item.startDate,
+                  endDate: item.endDate,
+                  isCurrent: item.isCurrent,
+                  fallback: item.duration,
+                })
+              : "";
+          const experienceSubtitle =
+            section === "experience"
+              ? [
+                  item.role,
+                  formattedExpDuration,
+                  Array.isArray(item.projects) && item.projects.length > 0
+                    ? `${item.projects.length} ${item.projects.length === 1 ? "project" : "projects"}`
+                    : Array.isArray(item.bullets) && item.bullets.length > 0
+                    ? `${item.bullets.length} ${item.bullets.length === 1 ? "responsibility" : "responsibilities"}`
+                    : "",
+                ]
+                  .filter(Boolean)
+                  .join(" · ")
+              : subtitle;
           const isConfirming = confirmDeleteId === item.id;
           const thumbSrc =
             section === "projects" && item.images?.[0]
@@ -1388,9 +1560,9 @@ export function CollectionEditor({
                         </span>
                       )}
                     </div>
-                    {subtitle && (
+                    {experienceSubtitle && (
                       <p className="mt-1 line-clamp-2 text-sm text-text-secondary">
-                        {subtitle}
+                        {experienceSubtitle}
                       </p>
                     )}
                   </div>

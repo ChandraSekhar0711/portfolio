@@ -5,6 +5,12 @@ import { experience } from "../data/experience";
 import { projects } from "../data/projects";
 import { skillGroups } from "../data/skills";
 import { techEcosystem } from "../data/techEcosystem";
+import {
+  calculateDurationShort,
+  formatExperienceDuration,
+  isValidYearMonth,
+  validateExperienceDates,
+} from "../experienceDates";
 
 export const PORTFOLIO_COLLECTIONS = Object.freeze({
   projects: "portfolio_projects",
@@ -73,6 +79,27 @@ function sanitizeStringList(value, maxItems = 30, maxLen = 300) {
 function sanitizeNumber(value, fallback = 0) {
   const num = Number(value);
   return Number.isFinite(num) ? num : fallback;
+}
+
+function sanitizeExperienceProjects(value, maxProjects = 15, maxResponsibilities = 25) {
+  if (!Array.isArray(value)) return [];
+  const results = [];
+  for (let i = 0; i < Math.min(value.length, maxProjects); i += 1) {
+    const raw = value[i];
+    if (!raw || typeof raw !== "object") continue;
+    const name = sanitizeString(raw.name, 120);
+    const responsibilities = Array.isArray(raw.responsibilities)
+      ? raw.responsibilities
+          .map((entry) => sanitizeString(entry, 600))
+          .filter(Boolean)
+          .slice(0, maxResponsibilities)
+      : [];
+    if (!name && responsibilities.length === 0) continue;
+    const rawId = sanitizeString(raw.id, 64);
+    const id = isValidDocId(rawId) ? rawId : slugifyId(name || `project-${i + 1}`, `project-${i + 1}`);
+    results.push({ id, name, responsibilities });
+  }
+  return results;
 }
 
 export function getDefaultPortfolioData() {
@@ -228,11 +255,62 @@ export function validateSectionPayload(section, input, existingId = "") {
   if (section === "experience") {
     const company = sanitizeString(input?.company, 120);
     const role = sanitizeString(input?.role, 140);
-    const duration = sanitizeString(input?.duration, 80);
+    const rawStartDate = sanitizeString(input?.startDate, 7);
+    const rawEndDate = sanitizeString(input?.endDate, 7);
+    const hasStructuredDates = Boolean(
+      rawStartDate || rawEndDate || typeof input?.isCurrent === "boolean"
+    );
+    const isCurrent = Boolean(input?.isCurrent);
+
+    let startDate = "";
+    let endDate = "";
+    let duration = sanitizeString(input?.duration, 80);
+    let durationShort = sanitizeString(input?.durationShort, 60);
+
+    if (hasStructuredDates) {
+      const dateError = validateExperienceDates({
+        startDate: rawStartDate,
+        endDate: rawEndDate,
+        isCurrent,
+      });
+      if (dateError) {
+        return { ok: false, error: dateError };
+      }
+      startDate = rawStartDate;
+      endDate = isCurrent ? "" : rawEndDate;
+      duration = formatExperienceDuration({
+        startDate,
+        endDate,
+        isCurrent,
+        fallback: duration,
+      });
+      durationShort = calculateDurationShort({ startDate, endDate, isCurrent }) || durationShort;
+    } else {
+      startDate = isValidYearMonth(rawStartDate) ? rawStartDate : "";
+      endDate = isValidYearMonth(rawEndDate) ? rawEndDate : "";
+    }
+
     if (!company || !role || !duration) {
-      return { ok: false, error: "Company, role, and duration are required." };
+      return { ok: false, error: "Company, role, and employment duration are required." };
     }
     const id = existingId && isValidDocId(existingId) ? existingId : slugifyId(company, "exp");
+    const hasProjectsField = Array.isArray(input?.projects);
+    const normalizedProjects = hasProjectsField
+      ? sanitizeExperienceProjects(input.projects, 15, 25)
+      : [];
+    const flattenedFromProjects = normalizedProjects
+      .flatMap((p) => p.responsibilities)
+      .slice(0, 30);
+    const rawBullets = Array.isArray(input?.bullets) || typeof input?.bullets === "string"
+      ? sanitizeStringList(input.bullets, 30, 600)
+      : [];
+    const bullets =
+      hasProjectsField && normalizedProjects.length > 0
+        ? rawBullets.length > 0
+          ? rawBullets
+          : flattenedFromProjects
+        : rawBullets;
+
     return {
       ok: true,
       id,
@@ -240,11 +318,15 @@ export function validateSectionPayload(section, input, existingId = "") {
         company,
         role,
         duration,
-        durationShort: sanitizeString(input?.durationShort, 60),
+        durationShort,
+        startDate,
+        endDate,
+        isCurrent,
         type: sanitizeString(input?.type || "Full-Time", 60),
         location: sanitizeString(input?.location, 120),
         stack: sanitizeStringList(input?.stack, 30, 80),
-        bullets: sanitizeStringList(input?.bullets, 30, 600),
+        bullets,
+        projects: normalizedProjects,
         order: sanitizeNumber(input?.order, 0),
         published: input?.published !== false,
         updatedAt: now,

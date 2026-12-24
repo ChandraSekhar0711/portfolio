@@ -61,10 +61,27 @@
         "role": { "type": "string", "maxLength": 140 },
         "duration": { "type": "string", "maxLength": 80 },
         "durationShort": { "type": "string", "maxLength": 60 },
+        "startDate": { "type": "string", "maxLength": 7 },
+        "endDate": { "type": "string", "maxLength": 7 },
+        "isCurrent": { "type": "boolean" },
         "type": { "type": "string", "maxLength": 60 },
         "location": { "type": "string", "maxLength": 120 },
         "stack": { "type": "array" },
         "bullets": { "type": "array" },
+        "projects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "maxLength": 64 },
+              "name": { "type": "string", "maxLength": 120 },
+              "responsibilities": {
+                "type": "array",
+                "items": { "type": "string", "maxLength": 600 }
+              }
+            }
+          }
+        },
         "order": { "type": "number" },
         "published": { "type": "boolean" },
         "updatedAt": { "type": "string", "format": "date-time" }

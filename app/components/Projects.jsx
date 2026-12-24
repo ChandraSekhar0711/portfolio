@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import * as motion from "motion/react-client";
-import { fadeUp, stagger, viewportOnce } from "@/app/lib/motion";
+import { fadeUp, viewportOnce } from "@/app/lib/motion";
 import { usePortfolio } from "@/app/context/PortfolioContext";
 import SectionHeading from "./SectionHeading";
 import SectionWrapper from "./SectionWrapper";
-import ProjectCard from "./ProjectCard";
+import ProjectsCoverflow from "./ProjectsCoverflow";
 import ProjectModal from "./ProjectModal";
 
 const Projects = () => {
@@ -18,24 +18,22 @@ const Projects = () => {
       <SectionHeading
         eyebrow="My Portfolio"
         title="Projects"
-        subtitle="A closer look at what I'm building. Click a card for the full story."
+        subtitle="A closer look at what I'm building. Swipe, use arrows, or click the active card for the full story."
       />
 
       <motion.div
-        variants={stagger(0.12)}
+        variants={fadeUp}
         initial="hidden"
         whileInView="show"
         viewport={viewportOnce}
-        className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
       >
-        {projects.map((project) => (
-          <motion.div key={project.slug} variants={fadeUp}>
-            <ProjectCard project={project} onOpen={setSelectedProject} />
-          </motion.div>
-        ))}
+        <ProjectsCoverflow projects={projects} onOpen={setSelectedProject} />
       </motion.div>
 
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </SectionWrapper>
   );
 };

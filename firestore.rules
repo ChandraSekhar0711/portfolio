@@ -115,17 +115,22 @@ service cloud.firestore {
     function isValidExperience(data) {
       return data.keys().hasAll(['company', 'role', 'duration', 'published'])
         && data.keys().hasOnly([
-          'company', 'role', 'duration', 'durationShort', 'type',
-          'location', 'stack', 'bullets', 'order', 'published', 'updatedAt'
+          'company', 'role', 'duration', 'durationShort', 'startDate',
+          'endDate', 'isCurrent', 'type', 'location', 'stack', 'bullets',
+          'projects', 'order', 'published', 'updatedAt'
         ])
         && isShortString(data.company, 120) && data.company.size() >= 1
         && isShortString(data.role, 140) && data.role.size() >= 1
         && isShortString(data.duration, 80) && data.duration.size() >= 1
         && isOptionalString(data, 'durationShort', 60)
+        && isOptionalString(data, 'startDate', 7)
+        && isOptionalString(data, 'endDate', 7)
+        && isOptionalBool(data, 'isCurrent')
         && isOptionalString(data, 'type', 60)
         && isOptionalString(data, 'location', 120)
         && (!('stack' in data) || isBoundedStringList(data.stack, 30))
         && (!('bullets' in data) || isBoundedStringList(data.bullets, 30))
+        && (!('projects' in data) || (data.projects is list && data.projects.size() <= 15 && (data.projects.size() == 0 || data.projects[0] is map)))
         && isOptionalNumber(data, 'order')
         && data.published is bool;
     }
