@@ -10,7 +10,6 @@ import {
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
-import { fadeUp, stagger, viewportOnce } from "@/app/lib/motion";
 import {
   calculateDurationShort,
   formatExperienceDuration,
@@ -61,6 +60,11 @@ function ExperienceOrgCard({ job, jobIndex }) {
   );
   const [expandedRespMap, setExpandedRespMap] = useState({});
 
+  const activeOpenProjectId =
+    openProjectId !== null && !projectBlocks.some((p) => p.id === openProjectId)
+      ? projectBlocks[0]?.id || null
+      : openProjectId;
+
   const parsedLegacy = !job.startDate
     ? parseDurationString(job.duration)
     : null;
@@ -88,7 +92,7 @@ function ExperienceOrgCard({ job, jobIndex }) {
     }) || job.durationShort;
 
   const toggleProject = (projectId) => {
-    setOpenProjectId((current) => (current === projectId ? null : projectId));
+    setOpenProjectId(activeOpenProjectId === projectId ? null : projectId);
   };
 
   const toggleResponsibilities = (projectId) => {
@@ -99,7 +103,13 @@ function ExperienceOrgCard({ job, jobIndex }) {
   };
 
   return (
-    <motion.li variants={fadeUp} className="relative sm:pl-14">
+    <motion.li
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
+      className="relative sm:pl-14"
+    >
       <span className="absolute left-0 top-2 hidden sm:flex w-10 h-10 rounded-full bg-accent/10 border border-accent/30 items-center justify-center">
         <Briefcase className="w-4 h-4 text-accent" aria-hidden="true" />
       </span>
@@ -134,7 +144,7 @@ function ExperienceOrgCard({ job, jobIndex }) {
         {projectBlocks.length > 0 && (
           <div className="flex flex-col gap-3 mb-5">
             {projectBlocks.map((project, projectIndex) => {
-              const isOpen = openProjectId === project.id;
+              const isOpen = activeOpenProjectId === project.id;
               const items = project.responsibilities;
               const isRespExpanded = Boolean(expandedRespMap[project.id]);
               const hasMore = items.length > INITIAL_VISIBLE_RESPONSIBILITIES;
@@ -296,13 +306,7 @@ const Experience = () => {
           aria-hidden="true"
         />
 
-        <motion.ul
-          variants={stagger(0.15)}
-          initial="hidden"
-          whileInView="show"
-          viewport={viewportOnce}
-          className="flex flex-col gap-8"
-        >
+        <ul className="flex flex-col gap-8">
           {experience.map((job, jobIndex) => (
             <ExperienceOrgCard
               key={job.id || job.company || jobIndex}
@@ -310,7 +314,7 @@ const Experience = () => {
               jobIndex={jobIndex}
             />
           ))}
-        </motion.ul>
+        </ul>
       </div>
     </SectionWrapper>
   );

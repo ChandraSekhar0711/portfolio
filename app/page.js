@@ -1,7 +1,6 @@
 import NavBar from "./components/NavBar";
-import Hero from "./components/Hero";
+import HeroAboutStage from "./components/HeroAboutStage";
 import Stats from "./components/Stats";
-import About from "./components/About";
 import Experience from "./components/Experience";
 import Skills from "./components/Skills";
 import TechStack from "./components/TechStack";
@@ -15,9 +14,8 @@ export default function Home() {
   return (
     <>
       <NavBar />
-      <Hero />
+      <HeroAboutStage />
       <Stats />
-      <About />
       <Experience />
       <Skills />
       <TechStack />
